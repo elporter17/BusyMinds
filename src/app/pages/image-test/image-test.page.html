@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>🔍 Diagnóstico de Imágenes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="test-container">
+    <!-- Header con estadísticas -->
+    <div class="stats-card">
+      <h2>Estado de Descarga</h2>
+      <div class="stats">
+        <ion-badge [color]="downloadedCount === totalCount ? 'success' : 'warning'" class="stat-badge">
+          {{ downloadedCount }} / {{ totalCount }} descargadas
+        </ion-badge>
+      </div>
+      
+      <div class="action-buttons">
+        <ion-button expand="block" color="primary" (click)="downloadAll()" [disabled]="loading">
+          <ion-icon slot="start" name="cloud-download"></ion-icon>
+          Descargar Todas
+        </ion-button>
+        <ion-button expand="block" color="warning" fill="outline" (click)="refresh()">
+          <ion-icon slot="start" name="refresh"></ion-icon>
+          Recargar
+        </ion-button>
+        <ion-button expand="block" color="danger" fill="outline" (click)="clearAll()">
+          <ion-icon slot="start" name="trash"></ion-icon>
+          Limpiar Caché
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando imágenes...</p>
+    </div>
+
+    <!-- Grid de imágenes -->
+    <div *ngIf="!loading" class="images-grid">
+      <div *ngFor="let img of images" class="image-card" [class.downloaded]="img.downloaded">
+        <div class="card-header">
+          <h3>{{ img.letter }} - Nivel {{ img.level }}</h3>
+          <ion-badge [color]="img.downloaded ? 'success' : 'danger'">
+            {{ img.downloaded ? '✓ Descargada' : '✗ No descargada' }}
+          </ion-badge>
+        </div>
+        
+        <div class="card-content">
+          <p class="word"><strong>Palabra:</strong> {{ img.word }}</p>
+          
+          <!-- Imagen desde URL (para comparar) -->
+          <div class="image-section">
+            <p class="section-title">Imagen Original (Unsplash):</p>
+            <img [src]="img.url" [alt]="img.word" class="test-image" loading="lazy" />
+            <p class="url">{{ img.url }}</p>
+          </div>
+          
+          <!-- Imagen local si está descargada -->
+          <div *ngIf="img.downloaded && img.localPath" class="image-section">
+            <p class="section-title">Imagen Descargada (Local):</p>
+            <img [src]="img.localPath" [alt]="img.word" class="test-image" />
+            <ion-badge color="success">Cargada desde caché</ion-badge>
+          </div>
+          
+          <div *ngIf="!img.downloaded" class="no-local">
+            <ion-icon name="alert-circle" color="warning"></ion-icon>
+            <p>Imagen no descargada aún</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,196 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ getText('title') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+  <div class="settings-container">
+    <div class="section">
+      <h2 class="section-title">{{ getText('imageStyle') }}</h2>
+      <p class="section-description">{{ getText('description') }}</p>
+      
+      <div class="style-options">
+        <div 
+          class="style-card" 
+          [class.selected]="currentImageStyle === 'emoji'"
+          (click)="selectImageStyle('emoji')">
+          <div class="card-icon">😀</div>
+          <h3>{{ getText('emoji') }}</h3>
+          <p>{{ language === 'es' ? 'Divertidos y coloridos' : 'Fun and colorful' }}</p>
+          <ion-icon 
+            *ngIf="currentImageStyle === 'emoji'" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+
+        <div 
+          class="style-card" 
+          [class.selected]="currentImageStyle === 'real'"
+          (click)="selectImageStyle('real')">
+          <div class="card-icon">📷</div>
+          <h3>{{ getText('real') }}</h3>
+          <p>{{ language === 'es' ? 'Fotografías realistas' : 'Realistic photos' }}</p>
+          <ion-icon 
+            *ngIf="currentImageStyle === 'real'" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+
+        <div 
+          class="style-card" 
+          [class.selected]="currentImageStyle === 'drawing'"
+          (click)="selectImageStyle('drawing')">
+          <div class="card-icon">🎨</div>
+          <h3>{{ getText('drawing') }}</h3>
+          <p>{{ language === 'es' ? 'Ilustraciones artísticas' : 'Artistic illustrations' }}</p>
+          <ion-icon 
+            *ngIf="currentImageStyle === 'drawing'" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selector de Nivel -->
+    <div class="section">
+      <h2 class="section-title">{{ getText('level') }}</h2>
+      <p class="section-description">{{ getText('levelDescription') }}</p>
+      
+      <div class="style-options">
+        <div 
+          class="style-card level-card" 
+          [class.selected]="currentLevel === 1"
+          (click)="selectLevel(1)">
+          <div class="card-icon">⭐</div>
+          <h3>{{ getText('level1') }}</h3>
+          <p>{{ language === 'es' ? 'Palabras básicas' : 'Basic words' }}</p>
+          <ion-icon 
+            *ngIf="currentLevel === 1" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+
+        <div 
+          class="style-card level-card" 
+          [class.selected]="currentLevel === 2"
+          (click)="selectLevel(2)">
+          <div class="card-icon">⭐⭐</div>
+          <h3>{{ getText('level2') }}</h3>
+          <p>{{ language === 'es' ? 'Palabras intermedias' : 'Intermediate words' }}</p>
+          <ion-icon 
+            *ngIf="currentLevel === 2" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+
+        <div 
+          class="style-card level-card" 
+          [class.selected]="currentLevel === 3"
+          (click)="selectLevel(3)">
+          <div class="card-icon">⭐⭐⭐</div>
+          <h3>{{ getText('level3') }}</h3>
+          <p>{{ language === 'es' ? 'Palabras avanzadas' : 'Advanced words' }}</p>
+          <ion-icon 
+            *ngIf="currentLevel === 3" 
+            name="checkmark-circle" 
+            class="check-icon">
+          </ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descarga de Imágenes -->
+    <div class="section">
+      <h2 class="section-title">{{ getText('downloadImages') }}</h2>
+      <p class="section-description">{{ getText('downloadDescription') }}</p>
+      
+      <div class="download-container">
+        <ion-card class="download-card">
+          <ion-card-content>
+            <div class="download-icon">📥</div>
+            <h3>{{ language === 'es' ? 'Imágenes Reales' : 'Real Images' }}</h3>
+            <p>{{ language === 'es' ? '78 imágenes de alta calidad' : '78 high quality images' }}</p>
+            
+            <!-- Estado de descarga -->
+            <div class="download-status">
+              <ion-badge [color]="downloadedCount === totalCount ? 'success' : 'warning'">
+                {{ downloadedCount }} / {{ totalCount }} {{ language === 'es' ? 'descargadas' : 'downloaded' }}
+              </ion-badge>
+            </div>
+            
+            <ion-progress-bar 
+              *ngIf="isDownloading" 
+              [value]="downloadProgress / 100"
+              color="primary">
+            </ion-progress-bar>
+            
+            <p *ngIf="isDownloading" class="progress-text">
+              {{ downloadProgress.toFixed(0) }}%
+            </p>
+            
+            <div class="download-actions">
+              <ion-button 
+                expand="block" 
+                color="primary" 
+                (click)="downloadImages()"
+                [disabled]="isDownloading">
+                <ion-icon slot="start" name="cloud-download"></ion-icon>
+                {{ getText('downloadButton') }}
+              </ion-button>
+              
+              <ion-button 
+                expand="block" 
+                color="secondary" 
+                fill="outline"
+                (click)="viewDiagnostic()">
+                <ion-icon slot="start" name="eye"></ion-icon>
+                {{ language === 'es' ? 'Ver imágenes' : 'View images' }}
+              </ion-button>
+              
+              <ion-button 
+                expand="block" 
+                color="danger" 
+                fill="outline"
+                (click)="clearCache()"
+                [disabled]="isDownloading">
+                <ion-icon slot="start" name="trash"></ion-icon>
+                {{ getText('clearCache') }}
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Modo Kiosko -->
+    <div class="section">
+      <h2 class="section-title">{{ getText('kioskMode') }}</h2>
+      <p class="section-description">{{ getText('kioskDescription') }}</p>
+      
+      <div class="kiosk-container">
+        <ion-item lines="none" class="kiosk-item">
+          <ion-icon name="lock-closed" slot="start" class="kiosk-icon"></ion-icon>
+          <ion-label>
+            <h3>{{ getText('kioskActive') }}</h3>
+            <p>{{ getText('kioskInfo') }}</p>
+          </ion-label>
+          <ion-toggle 
+            [(ngModel)]="kioskMode" 
+            (ionChange)="toggleKioskMode()"
+            slot="end"
+            color="success">
+          </ion-toggle>
+        </ion-item>
+      </div>
+    </div>
+  </div>
+</ion-content>

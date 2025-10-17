@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button 
+        defaultHref="/home" 
+        text="Volver"
+        (mousedown)="onBackButtonPress()"
+        (mouseup)="onBackButtonRelease()"
+        (touchstart)="onBackButtonPress()"
+        (touchend)="onBackButtonRelease()">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>🔤 ABC</ion-title>
+    <ion-buttons slot="end" *ngIf="kioskMode">
+      <ion-icon name="lock-closed" color="warning" style="font-size: 1.5rem;"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="abc-content">
+  <!-- Loading Screen -->
+  <div class="loading-container" *ngIf="isLoadingImages">
+    <div class="loading-content">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <h2>{{ language === 'es' ? 'Cargando imágenes...' : 'Loading images...' }}</h2>
+      <p>{{ language === 'es' ? 'Preparando el abecedario' : 'Preparing the alphabet' }}</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container" *ngIf="!isLoadingImages">
+    <div class="letters-grid">
+      <div 
+        class="letter-card" 
+        *ngFor="let letter of letters" 
+        (click)="selectLetter(letter)"
+        [class.selected]="selectedLetter?.letter === letter.letter">
+        
+        <div class="card-content">
+          <div class="letter-image">
+            <img 
+              *ngIf="isImageUrl(letter.image)" 
+              [src]="letter.image" 
+              [alt]="letter.letter"
+              (error)="onImageError($event)"
+            />
+            <span *ngIf="!isImageUrl(letter.image)">{{ letter.image }}</span>
+          </div>
+          <div class="letter-info">
+            <div class="letter-display">
+              {{ letter.letter }}
+            </div>
+            <div class="letter-word">
+              {{ letter.word }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="current-selection" *ngIf="selectedLetter">
+      <div class="selected-image">
+        <img 
+          *ngIf="isImageUrl(selectedLetter.image)" 
+          [src]="selectedLetter.image" 
+          [alt]="selectedLetter.letter"
+          (error)="onImageError($event)"
+        />
+        <span *ngIf="!isImageUrl(selectedLetter.image)">{{ selectedLetter.image }}</span>
+      </div>
+      <div class="selected-info">
+        <h2>{{ selectedLetter.letter }}</h2>
+        <p>{{ selectedLetter.word }}</p>
+      </div>
+      <div class="audio-controls">
+        <ion-button 
+          fill="solid" 
+          color="primary" 
+          (click)="speakLetterOnly()"
+          class="audio-btn">
+          <ion-icon slot="start" name="megaphone"></ion-icon>
+          {{ language === 'es' ? 'Letra' : 'Letter' }}
+        </ion-button>
+        <ion-button 
+          fill="solid" 
+          color="secondary" 
+          (click)="speakWordOnly()"
+          class="audio-btn">
+          <ion-icon slot="start" name="volume-high"></ion-icon>
+          {{ language === 'es' ? 'Palabra' : 'Word' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

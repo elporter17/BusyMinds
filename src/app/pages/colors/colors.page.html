@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>🎨 Colores</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content 
+  [fullscreen]="true" 
+  class="colors-content" 
+  [style.background]="currentColor.color"
+  (click)="onScreenTap()">
+  
+  <div class="color-display">
+    <div class="color-info">
+      <div class="color-name">
+        {{ getCurrentColorName() }}
+      </div>
+      
+      <div class="color-hex">
+        {{ currentColor.color }}
+      </div>
+      
+      <div class="instructions">
+        <ion-icon name="hand-left" class="tap-icon"></ion-icon>
+        <p>{{ getInstructions() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="language-indicator">
+    {{ language === 'es' ? '🇪🇸 Español' : '🇺🇸 English' }}
+  </div>
+</ion-content>
