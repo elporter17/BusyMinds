@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, LetterData, WordData, ImageStyle, Level } from '../../services/image-style.service';
+import { SpeechService } from '../../services/speech';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -37,6 +38,7 @@ export class AbcPage implements OnInit, OnDestroy {
   constructor(
     public languageService: LanguageService,
     private imageStyleService: ImageStyleService,
+    private speechService: SpeechService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -149,44 +151,19 @@ export class AbcPage implements OnInit, OnDestroy {
   selectLetter(letter: LetterItem) {
     this.triggerHaptics();
     this.selectedLetter = letter;
-    // Cancelar cualquier audio que esté sonando
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-    }
     this.speakLetter(letter);
   }
 
   speakLetterOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    
-    if ('speechSynthesis' in window) {
-      // Cancelar cualquier audio anterior
-      speechSynthesis.cancel();
-      
-      const utterance = new SpeechSynthesisUtterance(this.selectedLetter.letter);
-      utterance.lang = this.language === 'es' ? 'es-ES' : 'en-US';
-      utterance.rate = 0.7;
-      utterance.pitch = 1.1;
-      speechSynthesis.speak(utterance);
-    }
+    this.speechService.speakLetter(this.selectedLetter.letter, this.language);
   }
 
   speakWordOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    
-    if ('speechSynthesis' in window) {
-      // Cancelar cualquier audio anterior
-      speechSynthesis.cancel();
-      
-      const word = this.selectedLetter.word;
-      const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = this.language === 'es' ? 'es-ES' : 'en-US';
-      utterance.rate = 0.8;
-      utterance.pitch = 1.0;
-      speechSynthesis.speak(utterance);
-    }
+    this.speechService.speakText(this.selectedLetter.word, this.language);
   }
 
   private triggerHaptics() {
@@ -194,27 +171,8 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   private speakLetter(letter: LetterItem) {
-    if ('speechSynthesis' in window) {
-      // Primero decir la letra
-      const letterUtterance = new SpeechSynthesisUtterance(letter.letter);
-      letterUtterance.lang = this.language === 'es' ? 'es-ES' : 'en-US';
-      letterUtterance.rate = 0.7;
-      letterUtterance.pitch = 1.1;
-      
-      // Después de la letra, decir la palabra con una pausa
-      letterUtterance.onend = () => {
-        setTimeout(() => {
-          const word = letter.word;
-          const wordUtterance = new SpeechSynthesisUtterance(word);
-          wordUtterance.lang = this.language === 'es' ? 'es-ES' : 'en-US';
-          wordUtterance.rate = 0.8;
-          wordUtterance.pitch = 1.0;
-          speechSynthesis.speak(wordUtterance);
-        }, 400); // Pausa de 400ms entre letra y palabra
-      };
-      
-      speechSynthesis.speak(letterUtterance);
-    }
+    // Usar el servicio de speech para pronunciar letra y palabra
+    this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
   }
 
   onBackButtonPress() {
