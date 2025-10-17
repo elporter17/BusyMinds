@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad - BusyMinds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .last-updated {
+            font-size: 14px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .section ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+
+        .highlight-box h2 {
+            color: #2e7d32;
+            border-bottom: 2px solid #4caf50;
+        }
+
+        .note-box {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #fbc02d;
+        }
+
+        .summary-box h3 {
+            color: #f57f17;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .summary-box li {
+            padding: 8px 0;
+            font-weight: 500;
+            color: #f57f17;
+        }
+
+        .summary-box li::before {
+            content: '✅ ';
+            margin-right: 8px;
+        }
+
+        .contact-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 1000;
+        }
+
+        .lang-switch:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-es, .content-en {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 20px;
+            }
+
+            .lang-switch {
+                top: 10px;
+                right: 10px;
+                font-size: 14px;
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-switch" onclick="toggleLanguage()">
+        <span id="lang-button">🇺🇸 English</span>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🛡️</div>
+            <h1 id="main-title">Política de Privacidad de BusyMinds</h1>
+            <p class="last-updated" id="last-updated">Última actualización: 17 de octubre de 2025</p>
+        </div>
+
+        <div class="content">
+            <!-- CONTENIDO EN ESPAÑOL -->
+            <div class="content-es" style="display: block;">
+                <div class="section">
+                    <h2>1. Introducción</h2>
+                    <p>BusyMinds es una aplicación educativa diseñada para ayudar a los niños a aprender letras, números, colores, animales y más. Nos tomamos muy en serio la privacidad de nuestros usuarios, especialmente la de los niños. Esta política de privacidad explica cómo manejamos la información cuando usa nuestra aplicación.</p>
+                </div>
+
+                <div class="section highlight-box">
+                    <h2>2. NO Recopilamos Información Personal</h2>
+                    <p><strong>BusyMinds está diseñada con la privacidad en mente. NO recopilamos, almacenamos ni compartimos ninguna información personal de nuestros usuarios.</strong> La aplicación funciona completamente de forma local en su dispositivo.</p>
+                </div>
+
+                <div class="section">
+                    <h2>3. Información que NO Recopilamos</h2>
+                    <p>Para su tranquilidad, queremos ser completamente transparentes sobre lo que NO hacemos:</p>
+                    <ul>
+                        <li>❌ Nombres o información de identificación personal</li>
+                        <li>❌ Direcciones de correo electrónico</li>
+                        <li>❌ Números de teléfono o direcciones físicas</li>
+                        <li>❌ Ubicación geográfica</li>
+                        <li>❌ Ningún dato de comportamiento o uso de la aplicación</li>
+                        <li>❌ Información de contactos o cámara</li>
+                        <li>❌ Datos de navegación o búsqueda</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>4. Almacenamiento Local</h2>
+                    <p>La aplicación guarda cierta información localmente en su dispositivo únicamente para mejorar la experiencia del usuario. Esta información <strong>NUNCA</strong> se envía a ningún servidor ni se comparte con terceros:</p>
+                    <ul>
+                        <li>✅ Preferencias de idioma (español o inglés)</li>
+                        <li>✅ Configuraciones de estilo de imagen (emojis, fotos reales o dibujos)</li>
+                        <li>✅ Nivel de dificultad seleccionado (1, 2 o 3)</li>
+                        <li>✅ Imágenes descargadas de Pixabay (almacenadas localmente en el dispositivo)</li>
+                    </ul>
+                    <p>Todos estos datos permanecen en su dispositivo y se eliminan completamente cuando desinstala la aplicación.</p>
+                </div>
+
+                <div class="section">
+                    <h2>5. Uso de Conexión a Internet</h2>
+                    <p>La aplicación solo requiere conexión a internet cuando el usuario elige descargar imágenes reales desde Pixabay. Esta es una acción completamente opcional y controlada por el usuario. Las imágenes se descargan directamente desde la API de Pixabay y se almacenan localmente en su dispositivo para uso sin conexión.</p>
+                </div>
+
+                <div class="section">
+                    <h2>6. Servicios de Terceros</h2>
+                    <p>La única integración de terceros en BusyMinds es la API de Pixabay, utilizada exclusivamente para descargar imágenes educativas cuando el usuario lo solicita. Pixabay tiene su propia política de privacidad que puede consultar en su sitio web oficial.</p>
+                    <div class="note-box">
+                        <strong>📌 Nota importante:</strong> Las imágenes de Pixabay se descargan directamente desde sus servidores. BusyMinds no actúa como intermediario ni almacena estas imágenes en nuestros servidores.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>7. Privacidad de los Niños</h2>
+                    <p>BusyMinds está diseñada específicamente para niños. Cumplimos rigurosamente con todas las regulaciones de protección de datos infantiles, incluida:</p>
+                    <ul>
+                        <li>✅ COPPA (Children's Online Privacy Protection Act)</li>
+                        <li>✅ GDPR (General Data Protection Regulation)</li>
+                        <li>✅ CCPA (California Consumer Privacy Act)</li>
+                    </ul>
+                    <p><strong>No recopilamos ninguna información personal de niños ni de ningún usuario, independientemente de su edad.</strong></p>
+                </div>
+
+                <div class="section highlight-box">
+                    <h2>8. Sin Publicidad ni Rastreo</h2>
+                    <p>BusyMinds es una aplicación 100% libre de rastreo y publicidad:</p>
+                    <ul>
+                        <li>✅ No mostramos anuncios publicitarios de ningún tipo</li>
+                        <li>✅ No utilizamos cookies de rastreo</li>
+                        <li>✅ No integramos servicios de análisis de terceros</li>
+                        <li>✅ No compartimos datos con redes publicitarias</li>
+                        <li>✅ No realizamos perfilado de usuarios</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>9. Sus Derechos</h2>
+                    <p>Dado que no recopilamos ninguna información personal, no hay datos que solicitar, modificar o eliminar. Toda la información de la aplicación está almacenada localmente en su dispositivo y puede:</p>
+                    <ul>
+                        <li>Eliminarla en cualquier momento desde la configuración de la app (Limpiar caché)</li>
+                        <li>Desinstalar la aplicación para eliminar todos los datos automáticamente</li>
+                        <li>Borrar los datos desde la configuración del sistema operativo</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>10. Permisos de la Aplicación</h2>
+                    <p>BusyMinds solicita los siguientes permisos mínimos:</p>
+                    <ul>
+                        <li><strong>Almacenamiento:</strong> Solo para guardar imágenes descargadas localmente</li>
+                        <li><strong>Internet:</strong> Solo para descargar imágenes de Pixabay cuando el usuario lo solicita</li>
+                    </ul>
+                    <p>No solicitamos permisos para:</p>
+                    <ul>
+                        <li>❌ Cámara</li>
+                        <li>❌ Micrófono</li>
+                        <li>❌ Ubicación</li>
+                        <li>❌ Contactos</li>
+                        <li>❌ Calendario</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>11. Cambios a esta Política</h2>
+                    <p>Podemos actualizar esta política de privacidad ocasionalmente para reflejar cambios en nuestras prácticas o por otros motivos operativos, legales o regulatorios. Cualquier cambio se notificará dentro de la aplicación y se publicará la versión actualizada con la fecha de modificación. Le recomendamos revisar esta política periódicamente.</p>
+                </div>
+
+                <div class="section">
+                    <h2>12. Contacto</h2>
+                    <p>Si tiene alguna pregunta, inquietud o sugerencia sobre esta política de privacidad, no dude en contactarnos:</p>
+                    <div class="contact-info">
+                        <p>📧 <a href="mailto:support@busyminds.app">support@busyminds.app</a></p>
+                        <p>🌐 BusyMinds Educational App</p>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3>📋 Resumen en Pocas Palabras</h3>
+                    <ul>
+                        <li>NO recopilamos información personal de ningún tipo</li>
+                        <li>Los datos se guardan solo localmente en su dispositivo</li>
+                        <li>NO compartimos información con terceros</li>
+                        <li>Sin publicidad, sin rastreo, sin cookies</li>
+                        <li>Segura para niños y cumple con COPPA/GDPR/CCPA</li>
+                        <li>Solo se usa internet para descargar imágenes opcionales</li>
+                        <li>Usted tiene control total sobre sus datos locales</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTENIDO EN INGLÉS -->
+            <div class="content-en">
+                <div class="section">
+                    <h2>1. Introduction</h2>
+                    <p>BusyMinds is an educational app designed to help children learn letters, numbers, colors, animals, and more. We take the privacy of our users very seriously, especially that of children. This privacy policy explains how we handle information when you use our application.</p>
+                </div>
+
+                <div class="section highlight-box">
+                    <h2>2. We DO NOT Collect Personal Information</h2>
+                    <p><strong>BusyMinds is designed with privacy in mind. We DO NOT collect, store, or share any personal information from our users.</strong> The app works completely locally on your device.</p>
+                </div>
+
+                <div class="section">
+                    <h2>3. Information We DO NOT Collect</h2>
+                    <p>For your peace of mind, we want to be completely transparent about what we DO NOT do:</p>
+                    <ul>
+                        <li>❌ Names or personally identifiable information</li>
+                        <li>❌ Email addresses</li>
+                        <li>❌ Phone numbers or physical addresses</li>
+                        <li>❌ Geographic location</li>
+                        <li>❌ No behavioral or app usage data</li>
+                        <li>❌ Contact or camera information</li>
+                        <li>❌ Browsing or search data</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>4. Local Storage</h2>
+                    <p>The app saves certain information locally on your device only to improve user experience. This information is <strong>NEVER</strong> sent to any server or shared with third parties:</p>
+                    <ul>
+                        <li>✅ Language preferences (Spanish or English)</li>
+                        <li>✅ Image style settings (emojis, real photos, or drawings)</li>
+                        <li>✅ Selected difficulty level (1, 2, or 3)</li>
+                        <li>✅ Downloaded images from Pixabay (stored locally on device)</li>
+                    </ul>
+                    <p>All this data remains on your device and is completely deleted when you uninstall the app.</p>
+                </div>
+
+                <div class="section">
+                    <h2>5. Internet Connection Use</h2>
+                    <p>The app only requires an internet connection when the user chooses to download real images from Pixabay. This is a completely optional and user-controlled action. Images are downloaded directly from the Pixabay API and stored locally on your device for offline use.</p>
+                </div>
+
+                <div class="section">
+                    <h2>6. Third-Party Services</h2>
+                    <p>The only third-party integration in BusyMinds is the Pixabay API, used exclusively to download educational images when requested by the user. Pixabay has its own privacy policy that you can review on their official website.</p>
+                    <div class="note-box">
+                        <strong>📌 Important note:</strong> Pixabay images are downloaded directly from their servers. BusyMinds does not act as an intermediary or store these images on our servers.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>7. Children's Privacy</h2>
+                    <p>BusyMinds is specifically designed for children. We strictly comply with all child data protection regulations, including:</p>
+                    <ul>
+                        <li>✅ COPPA (Children's Online Privacy Protection Act)</li>
+                        <li>✅ GDPR (General Data Protection Regulation)</li>
+                        <li>✅ CCPA (California Consumer Privacy Act)</li>
+                    </ul>
+                    <p><strong>We do not collect any personal information from children or any users, regardless of their age.</strong></p>
+                </div>
+
+                <div class="section highlight-box">
+                    <h2>8. No Ads or Tracking</h2>
+                    <p>BusyMinds is a 100% tracking-free and ad-free application:</p>
+                    <ul>
+                        <li>✅ We do not display advertisements of any kind</li>
+                        <li>✅ We do not use tracking cookies</li>
+                        <li>✅ We do not integrate third-party analytics services</li>
+                        <li>✅ We do not share data with advertising networks</li>
+                        <li>✅ We do not perform user profiling</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>9. Your Rights</h2>
+                    <p>Since we do not collect any personal information, there is no data to request, modify, or delete. All app information is stored locally on your device and you can:</p>
+                    <ul>
+                        <li>Delete it at any time from the app settings (Clear cache)</li>
+                        <li>Uninstall the app to automatically delete all data</li>
+                        <li>Clear data from operating system settings</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>10. App Permissions</h2>
+                    <p>BusyMinds requests the following minimal permissions:</p>
+                    <ul>
+                        <li><strong>Storage:</strong> Only to save downloaded images locally</li>
+                        <li><strong>Internet:</strong> Only to download images from Pixabay when user requests</li>
+                    </ul>
+                    <p>We do not request permissions for:</p>
+                    <ul>
+                        <li>❌ Camera</li>
+                        <li>❌ Microphone</li>
+                        <li>❌ Location</li>
+                        <li>❌ Contacts</li>
+                        <li>❌ Calendar</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>11. Changes to This Policy</h2>
+                    <p>We may update this privacy policy occasionally to reflect changes in our practices or for other operational, legal, or regulatory reasons. Any changes will be notified within the app and the updated version will be published with the modification date. We recommend reviewing this policy periodically.</p>
+                </div>
+
+                <div class="section">
+                    <h2>12. Contact</h2>
+                    <p>If you have any questions, concerns, or suggestions about this privacy policy, please feel free to contact us:</p>
+                    <div class="contact-info">
+                        <p>📧 <a href="mailto:support@busyminds.app">support@busyminds.app</a></p>
+                        <p>🌐 BusyMinds Educational App</p>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3>📋 Summary in Brief</h3>
+                    <ul>
+                        <li>We DO NOT collect personal information of any kind</li>
+                        <li>Data is saved only locally on your device</li>
+                        <li>We DO NOT share information with third parties</li>
+                        <li>No ads, no tracking, no cookies</li>
+                        <li>Safe for children and COPPA/GDPR/CCPA compliant</li>
+                        <li>Internet only used for optional image downloads</li>
+                        <li>You have complete control over your local data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 BusyMinds Educational App. All rights reserved.</p>
+            <p>This privacy policy is effective as of October 17, 2025</p>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            const esContent = document.querySelector('.content-es');
+            const enContent = document.querySelector('.content-en');
+            const langButton = document.getElementById('lang-button');
+            const mainTitle = document.getElementById('main-title');
+            const lastUpdated = document.getElementById('last-updated');
+
+            if (currentLang === 'es') {
+                esContent.style.display = 'none';
+                enContent.style.display = 'block';
+                langButton.textContent = '🇪🇸 Español';
+                mainTitle.textContent = 'BusyMinds Privacy Policy';
+                lastUpdated.textContent = 'Last updated: October 17, 2025';
+                currentLang = 'en';
+            } else {
+                esContent.style.display = 'block';
+                enContent.style.display = 'none';
+                langButton.textContent = '🇺🇸 English';
+                mainTitle.textContent = 'Política de Privacidad de BusyMinds';
+                lastUpdated.textContent = 'Última actualización: 17 de octubre de 2025';
+                currentLang = 'es';
+            }
+        }
+    </script>
+</body>
+</html>

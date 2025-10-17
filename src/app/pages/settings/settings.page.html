@@ -192,5 +192,26 @@
         </ion-item>
       </div>
     </div>
+
+    <!-- Información Legal -->
+    <div class="section">
+      <h2 class="section-title">{{ language === 'es' ? 'Información Legal' : 'Legal Information' }}</h2>
+      
+      <div class="legal-container">
+        <ion-button 
+          expand="block" 
+          fill="outline"
+          color="medium"
+          routerLink="/privacy-policy">
+          <ion-icon slot="start" name="shield-checkmark"></ion-icon>
+          {{ language === 'es' ? 'Política de Privacidad' : 'Privacy Policy' }}
+        </ion-button>
+        
+        <p class="app-version">
+          <ion-icon name="information-circle"></ion-icon>
+          BusyMinds v1.0.0
+        </p>
+      </div>
+    </div>
   </div>
 </ion-content>

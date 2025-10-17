@@ -42,7 +42,11 @@ const routes: Routes = [
   {
     path: 'diagnostico-imagenes',
     loadChildren: () => import('./pages/diagnostico-imagenes/diagnostico-imagenes.module').then( m => m.DiagnosticoImagenesPageModule)
+  },  {
+    path: 'privacy-policy',
+    loadChildren: () => import('./pages/privacy-policy/privacy-policy.module').then( m => m.PrivacyPolicyPageModule)
   },
+
 ];
 
 @NgModule({

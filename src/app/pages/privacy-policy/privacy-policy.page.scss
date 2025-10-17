@@ -1,0 +1,230 @@
+.privacy-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--ion-color-primary-tint) 0%, var(--ion-color-secondary-tint) 100%);
+  border-radius: 12px;
+
+  ion-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin: 10px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--ion-color-primary);
+  }
+
+  .last-updated {
+    font-size: 14px;
+    color: var(--ion-text-color-step-400);
+    font-style: italic;
+    margin: 5px 0 0 0;
+  }
+}
+
+.section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  border-left: 4px solid var(--ion-color-primary);
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+    margin: 0 0 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-color-secondary);
+    margin: 15px 0 10px 0;
+  }
+
+  p {
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+    color: var(--ion-text-color);
+  }
+
+  ul {
+    margin: 10px 0;
+    padding-left: 20px;
+
+    li {
+      margin: 8px 0;
+      line-height: 1.6;
+      color: var(--ion-text-color);
+    }
+  }
+
+  &.highlight {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left-color: var(--ion-color-success);
+
+    ion-icon {
+      font-size: 40px;
+      display: block;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--ion-color-success);
+      justify-content: center;
+    }
+  }
+
+  .note {
+    background: var(--ion-color-warning-tint);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    ion-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ion-color-primary-tint);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+
+    ion-icon {
+      font-size: 24px;
+      color: var(--ion-color-primary);
+    }
+
+    a {
+      color: var(--ion-color-primary);
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.summary-box {
+  background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid var(--ion-color-warning);
+  margin-top: 30px;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-color-warning-shade);
+    margin: 0 0 15px 0;
+    text-align: center;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 8px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ion-color-warning-shade);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .privacy-container {
+    padding: 10px;
+  }
+
+  .header-section {
+    padding: 15px;
+
+    h1 {
+      font-size: 20px;
+    }
+
+    ion-icon {
+      font-size: 48px;
+    }
+  }
+
+  .section {
+    padding: 15px;
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p, ul li {
+      font-size: 14px;
+    }
+  }
+
+  .summary-box {
+    padding: 15px;
+
+    h3 {
+      font-size: 18px;
+    }
+
+    ul li {
+      font-size: 14px;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .section {
+    background: var(--ion-color-step-50);
+    
+    &.highlight {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    }
+
+    .note {
+      background: var(--ion-color-warning-shade);
+    }
+
+    .contact-info {
+      background: var(--ion-color-primary-shade);
+    }
+  }
+
+  .summary-box {
+    background: linear-gradient(135deg, #f57f17 0%, #f9a825 100%);
+  }
+}
