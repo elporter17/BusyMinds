@@ -1,0 +1,33 @@
+# robots.txt para Busy Minds Kids
+# Permitir que todos los bots indexen todo el sitio
+
+User-agent: *
+Allow: /
+
+# Páginas específicas importantes
+Allow: /home
+Allow: /abc
+Allow: /numbers
+Allow: /colors
+Allow: /animals
+Allow: /food
+Allow: /privacy-policy
+
+# Bloquear solo archivos técnicos
+Disallow: /assets/shapes/
+Disallow: /*.js$
+Disallow: /*.css$
+Disallow: /sw.js
+
+# Información adicional
+Sitemap: https://busymindskids.com/sitemap.xml
+
+# Crawl-delay para bots específicos (opcional)
+User-agent: Googlebot
+Crawl-delay: 0
+
+User-agent: Bingbot
+Crawl-delay: 0
+
+# Información de contacto
+# Contact: https://busymindskids.com/privacy-policy
