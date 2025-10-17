@@ -1,6 +1,8 @@
-# 🌈 Colors Educational App - Kids Learning Platform
+# 🧠 Busy Minds - Smart Kids
 
 <div align="center">
+
+![Logo](./assets/icon/busy-minds-logo.png)
 
 ![Ionic](https://img.shields.io/badge/Ionic-7.0-3880FF?style=for-the-badge&logo=ionic&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular-20.0-DD0031?style=for-the-badge&logo=angular&logoColor=white)
@@ -36,7 +38,7 @@
 
 ### 🌟 Visión General
 
-**Colors Educational App** es una plataforma de aprendizaje temprano diseñada específicamente para niños de 2 a 6 años. La aplicación proporciona una experiencia interactiva, visual y auditiva que facilita el desarrollo cognitivo y lingüístico de los niños a través del juego y la exploración.
+**Busy Minds - Smart Kids** es una plataforma de aprendizaje temprano diseñada específicamente para niños de 2 a 6 años. La aplicación proporciona una experiencia interactiva, visual y auditiva que facilita el desarrollo cognitivo y lingüístico de los niños a través del juego y la exploración.
 
 ### 🎓 Objetivos Educativos Principales
 
@@ -563,7 +565,7 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 ```
 MIT License
 
-Copyright (c) 2025 Colors Educational App
+Copyright (c) 2025 Busy Minds - Smart Kids
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -617,8 +619,8 @@ Si te gusta este proyecto, considera:
 
 **Hecho con ❤️ para el aprendizaje de los niños**
 
-🌈 **Colors Educational App** 🌈
+🧠 **Busy Minds - Smart Kids** 🧠
 
-[⬆ Volver arriba](#-colors-educational-app---kids-learning-platform)
+[⬆ Volver arriba](#-busy-minds---smart-kids)
 
 </div>

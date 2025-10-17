@@ -1,8 +1,9 @@
 {
-  "name": "colors-educational-app",
+  "name": "busy-minds-smart-kids",
   "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "author": "Busy Minds Team",
+  "homepage": "https://github.com/elporter17/BusyMinds",
+  "description": "Interactive educational app for early childhood learning",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -61,6 +62,5 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.8.0"
-  },
-  "description": "An Ionic project"
+  }
 }
