@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Logo](./assets/icon/busy-minds-logo.png)
+<img src="https://drive.google.com/uc?export=view&id=1fLsYVqNwD2sLAPt8T1JqoVCOYqxHvmLJ" alt="Busy Minds Logo" width="300"/>
 
 ![Ionic](https://img.shields.io/badge/Ionic-7.0-3880FF?style=for-the-badge&logo=ionic&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular-20.0-DD0031?style=for-the-badge&logo=angular&logoColor=white)
