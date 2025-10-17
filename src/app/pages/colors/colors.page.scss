@@ -186,6 +186,44 @@ ion-header {
   }
 }
 
+// Landscape mode optimization (horizontal orientation)
+@media (orientation: landscape) and (max-height: 600px) {
+  .color-info {
+    padding: 20px 15px;
+    margin: 15px;
+    max-width: 500px;
+  }
+
+  .color-name {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .color-hex {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+  }
+
+  .instructions {
+    .tap-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.85rem;
+    }
+  }
+
+  .language-indicator {
+    top: 70px;
+    right: 15px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}
+
 // Accessibility
 @media (prefers-reduced-motion: reduce) {
   .color-info,

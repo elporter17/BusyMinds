@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, ImageStyle, Level } from '../../services/image-style.service';
+import { NumbersDataService } from '../../services/numbers-data.service';
 import { ImageCacheService } from '../../services/image-cache.service';
 import { ToastController, LoadingController, AlertController } from '@ionic/angular';
 
@@ -20,6 +21,7 @@ export class SettingsPage implements OnInit {
   isDownloading: boolean = false;
   downloadedCount: number = 0;
   totalCount: number = 78;
+  appVersion: string = '1.0.0';
 
   translations = {
     title: {
@@ -35,8 +37,8 @@ export class SettingsPage implements OnInit {
       en: 'Difficulty Level'
     },
     levelDescription: {
-      es: 'Selecciona el nivel para cambiar las palabras del abecedario',
-      en: 'Select the level to change the alphabet words'
+      es: 'Selecciona el nivel para cambiar las palabras del abecedario y el rango de números',
+      en: 'Select the level to change the alphabet words and number range'
     },
     downloadImages: {
       es: 'Descargar Imágenes Reales',
@@ -132,6 +134,7 @@ export class SettingsPage implements OnInit {
     private router: Router,
     private languageService: LanguageService,
     private imageStyleService: ImageStyleService,
+    private numbersDataService: NumbersDataService,
     private imageCacheService: ImageCacheService,
     private toastController: ToastController,
     private loadingController: LoadingController,
@@ -146,6 +149,9 @@ export class SettingsPage implements OnInit {
       
       // Sincronizar con ImageStyleService
       this.imageStyleService.setLanguage(lang);
+      
+      // Sincronizar con NumbersDataService
+      this.numbersDataService.setLanguage(lang);
       
       // Sincronizar con ImageCacheService
       this.imageCacheService.setLanguage(lang);
@@ -197,6 +203,7 @@ export class SettingsPage implements OnInit {
 
   selectLevel(level: Level) {
     this.imageStyleService.setLevel(level);
+    this.numbersDataService.setLevel(level);
   }
 
   toggleKioskMode() {

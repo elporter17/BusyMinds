@@ -1,13 +1,61 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>numbers</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button 
+        defaultHref="/home" 
+        [text]="language === 'es' ? 'Volver' : 'Back'"
+        (mousedown)="onBackButtonPress()"
+        (mouseup)="onBackButtonRelease()"
+        (touchstart)="onBackButtonPress()"
+        (touchend)="onBackButtonRelease()">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>🔢 {{ language === 'es' ? 'Números' : 'Numbers' }}</ion-title>
+    <ion-buttons slot="end" *ngIf="kioskMode">
+      <ion-icon name="lock-closed" color="warning" style="font-size: 1.5rem;"></ion-icon>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">numbers</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="numbers-content">
+  <!-- Main Content -->
+  <div class="container">
+    <div class="numbers-grid">
+      <div 
+        class="number-card" 
+        *ngFor="let number of numbers" 
+        (click)="selectNumber(number)"
+        [class.selected]="selectedNumber?.number === number.number"
+        [style.background-color]="number.color">
+        
+        <div class="card-content">
+          <div class="number-display">
+            {{ number.emoji }}
+          </div>
+          <div class="number-word">
+            {{ number.word }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="current-selection" *ngIf="selectedNumber" [style.background]="'linear-gradient(135deg, ' + selectedNumber.color + ' 0%, ' + selectedNumber.color + 'dd 100%)'">
+      <div class="selected-display">
+        <div class="selected-emoji">{{ selectedNumber.emoji }}</div>
+        <div class="selected-word">{{ selectedNumber.word }}</div>
+      </div>
+      <div class="audio-controls">
+        <ion-button 
+          expand="block"
+          fill="solid" 
+          color="light" 
+          (click)="speakWordOnly()"
+          class="audio-btn">
+          <ion-icon slot="start" name="volume-high"></ion-icon>
+          {{ language === 'es' ? 'PALABRA' : 'WORD' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
 </ion-content>
+

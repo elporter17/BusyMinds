@@ -59,18 +59,20 @@
     </div>
 
     <div class="current-selection" *ngIf="selectedLetter">
-      <div class="selected-image">
-        <img 
-          *ngIf="isImageUrl(selectedLetter.image)" 
-          [src]="selectedLetter.image" 
-          [alt]="selectedLetter.letter"
-          (error)="onImageError($event)"
-        />
-        <span *ngIf="!isImageUrl(selectedLetter.image)">{{ selectedLetter.image }}</span>
-      </div>
-      <div class="selected-info">
-        <h2>{{ selectedLetter.letter }}</h2>
-        <p>{{ selectedLetter.word }}</p>
+      <div class="selection-content">
+        <div class="selected-image">
+          <img 
+            *ngIf="isImageUrl(selectedLetter.image)" 
+            [src]="selectedLetter.image" 
+            [alt]="selectedLetter.letter"
+            (error)="onImageError($event)"
+          />
+          <span *ngIf="!isImageUrl(selectedLetter.image)">{{ selectedLetter.image }}</span>
+        </div>
+        <div class="selected-info">
+          <h2>{{ selectedLetter.letter }}</h2>
+          <p>{{ selectedLetter.word }}</p>
+        </div>
       </div>
       <div class="audio-controls">
         <ion-button 

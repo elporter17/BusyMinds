@@ -70,7 +70,7 @@
           (click)="selectLevel(1)">
           <div class="card-icon">⭐</div>
           <h3>{{ getText('level1') }}</h3>
-          <p>{{ language === 'es' ? 'Palabras básicas' : 'Basic words' }}</p>
+          <p>{{ language === 'es' ? 'ABC: Palabras básicas | Números: 1-10' : 'ABC: Basic words | Numbers: 1-10' }}</p>
           <ion-icon 
             *ngIf="currentLevel === 1" 
             name="checkmark-circle" 
@@ -84,7 +84,7 @@
           (click)="selectLevel(2)">
           <div class="card-icon">⭐⭐</div>
           <h3>{{ getText('level2') }}</h3>
-          <p>{{ language === 'es' ? 'Palabras intermedias' : 'Intermediate words' }}</p>
+          <p>{{ language === 'es' ? 'ABC: Palabras intermedias | Números: 1-50' : 'ABC: Intermediate words | Numbers: 1-50' }}</p>
           <ion-icon 
             *ngIf="currentLevel === 2" 
             name="checkmark-circle" 
@@ -98,7 +98,7 @@
           (click)="selectLevel(3)">
           <div class="card-icon">⭐⭐⭐</div>
           <h3>{{ getText('level3') }}</h3>
-          <p>{{ language === 'es' ? 'Palabras avanzadas' : 'Advanced words' }}</p>
+          <p>{{ language === 'es' ? 'ABC: Palabras avanzadas | Números: 1-100' : 'ABC: Advanced words | Numbers: 1-100' }}</p>
           <ion-icon 
             *ngIf="currentLevel === 3" 
             name="checkmark-circle" 
@@ -209,7 +209,7 @@
         
         <p class="app-version">
           <ion-icon name="information-circle"></ion-icon>
-          BusyMinds v1.0.0
+          BusyMinds v{{ appVersion }}
         </p>
       </div>
     </div>
