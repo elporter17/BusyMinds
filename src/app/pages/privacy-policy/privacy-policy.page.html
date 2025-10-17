@@ -7,118 +7,223 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="privacy-content">
   <div class="privacy-container">
     
     <!-- Header -->
     <div class="header-section">
-      <ion-icon name="shield-checkmark" color="primary"></ion-icon>
-      <h1>{{ getText('mainTitle') }}</h1>
-      <p class="last-updated">{{ getText('lastUpdated') }}: {{ language === 'es' ? 'Octubre 17, 2025' : 'October 17, 2025' }}</p>
+      <h1>{{ language === 'es' ? 'Política de Privacidad' : 'Privacy Policy' }}</h1>
+      <p class="company-name">Busy Minds</p>
+      <p class="last-updated">{{ language === 'es' ? 'Última actualización: Octubre 17, 2025' : 'Last updated: October 17, 2025' }}</p>
     </div>
 
     <!-- Introduction -->
     <div class="section">
-      <h2>{{ getText('introTitle') }}</h2>
-      <p>{{ getText('introText') }}</p>
+      <h2>{{ language === 'es' ? '1. Introducción' : '1. Introduction' }}</h2>
+      <p>{{ language === 'es' 
+        ? 'Esta Política de Privacidad describe cómo Busy Minds ("nosotros", "nuestro" o "la aplicación") recopila, usa y protege la información cuando utiliza nuestra aplicación educativa.' 
+        : 'This Privacy Policy describes how Busy Minds ("we", "our", or "the application") collects, uses, and protects information when you use our educational application.' }}
+      </p>
+      <p>{{ language === 'es'
+        ? 'Al utilizar Busy Minds, usted acepta las prácticas descritas en esta política.'
+        : 'By using Busy Minds, you agree to the practices described in this policy.' }}
+      </p>
     </div>
 
-    <!-- No Data Collection -->
-    <div class="section highlight">
-      <ion-icon name="lock-closed" color="success"></ion-icon>
-      <h2>{{ getText('noDataTitle') }}</h2>
-      <p>{{ getText('noDataText') }}</p>
-    </div>
-
-    <!-- Information We Don't Collect -->
+    <!-- Information Collection -->
     <div class="section">
-      <h2>{{ getText('dontCollectTitle') }}</h2>
+      <h2>{{ language === 'es' ? '2. Recopilación de Información' : '2. Information Collection' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Busy Minds NO recopila, almacena ni transmite información personal identificable de ningún usuario. La aplicación está diseñada para funcionar completamente offline y no requiere registro de usuario, cuentas o conexión a internet para su funcionalidad principal.'
+        : 'Busy Minds does NOT collect, store, or transmit personally identifiable information from any user. The application is designed to work completely offline and does not require user registration, accounts, or internet connection for its core functionality.' }}
+      </p>
+    </div>
+
+    <!-- Advertising -->
+    <div class="section advertising">
+      <h2>{{ language === 'es' ? '3. Publicidad' : '3. Advertising' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Busy Minds utiliza Google AdSense para mostrar anuncios publicitarios. Estos anuncios ayudan a mantener la aplicación gratuita y accesible para todos.'
+        : 'Busy Minds uses Google AdSense to display advertisements. These ads help keep the application free and accessible to everyone.' }}
+      </p>
+      
+      <h3>{{ language === 'es' ? '3.1 Google AdSense' : '3.1 Google AdSense' }}</h3>
+      <p>{{ language === 'es'
+        ? 'Google AdSense puede utilizar cookies y tecnologías similares para:'
+        : 'Google AdSense may use cookies and similar technologies to:' }}
+      </p>
       <ul>
-        <li>{{ getText('dontCollect1') }}</li>
-        <li>{{ getText('dontCollect2') }}</li>
-        <li>{{ getText('dontCollect3') }}</li>
-        <li>{{ getText('dontCollect4') }}</li>
-        <li>{{ getText('dontCollect5') }}</li>
+        <li>{{ language === 'es' ? 'Personalizar los anuncios que se muestran' : 'Personalize the ads displayed' }}</li>
+        <li>{{ language === 'es' ? 'Medir la efectividad de los anuncios' : 'Measure ad effectiveness' }}</li>
+        <li>{{ language === 'es' ? 'Reportar sobre interacciones con anuncios' : 'Report on ad interactions' }}</li>
       </ul>
+      
+      <p>{{ language === 'es'
+        ? 'Puede controlar la personalización de anuncios visitando la '
+        : 'You can control ad personalization by visiting ' }}
+        <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">{{ language === 'es' ? 'Configuración de anuncios de Google' : 'Google Ads Settings' }}</a>.
+      </p>
+      
+      <p>{{ language === 'es'
+        ? 'Para más información, consulte la '
+        : 'For more information, see ' }}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">{{ language === 'es' ? 'Política de Privacidad de Google' : 'Google Privacy Policy' }}</a>.
+      </p>
     </div>
 
     <!-- Local Storage -->
     <div class="section">
-      <h2>{{ getText('localStorageTitle') }}</h2>
-      <p>{{ getText('localStorageText') }}</p>
+      <h2>{{ language === 'es' ? '4. Almacenamiento Local' : '4. Local Storage' }}</h2>
+      <p>{{ language === 'es'
+        ? 'La aplicación utiliza el almacenamiento local de su dispositivo únicamente para:'
+        : 'The application uses your device\'s local storage only for:' }}
+      </p>
       <ul>
-        <li>{{ getText('localStorage1') }}</li>
-        <li>{{ getText('localStorage2') }}</li>
-        <li>{{ getText('localStorage3') }}</li>
+        <li>{{ language === 'es' ? 'Guardar preferencias de idioma (español o inglés)' : 'Saving language preferences (Spanish or English)' }}</li>
+        <li>{{ language === 'es' ? 'Recordar el nivel seleccionado en actividades educativas' : 'Remembering the selected level in educational activities' }}</li>
+        <li>{{ language === 'es' ? 'Almacenar configuraciones de estilo de imágenes (fotos reales o emojis)' : 'Storing image style settings (real photos or emojis)' }}</li>
       </ul>
-    </div>
-
-    <!-- Internet Connection -->
-    <div class="section">
-      <h2>{{ getText('internetTitle') }}</h2>
-      <p>{{ getText('internetText') }}</p>
-    </div>
-
-    <!-- Third-Party Services -->
-    <div class="section">
-      <h2>{{ getText('thirdPartyTitle') }}</h2>
-      <p>{{ getText('thirdPartyText') }}</p>
-      <p class="note">
-        <ion-icon name="information-circle" color="primary"></ion-icon>
-        {{ getText('pixabayNote') }}
+      <p>{{ language === 'es'
+        ? 'Esta información se almacena únicamente en su dispositivo y nunca se transmite a servidores externos.'
+        : 'This information is stored only on your device and is never transmitted to external servers.' }}
       </p>
     </div>
 
-    <!-- Children's Privacy -->
-    <div class="section">
-      <h2>{{ getText('childrenTitle') }}</h2>
-      <p>{{ getText('childrenText') }}</p>
+    <!-- Children\'s Privacy (COPPA) -->
+    <div class="section coppa">
+      <h2>{{ language === 'es' ? '5. Privacidad de Menores (COPPA)' : '5. Children\'s Privacy (COPPA)' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Busy Minds está diseñada para niños y cumple con la Children\'s Online Privacy Protection Act (COPPA) de los Estados Unidos.'
+        : 'Busy Minds is designed for children and complies with the United States Children\'s Online Privacy Protection Act (COPPA).' }}
+      </p>
+      
+      <h3>{{ language === 'es' ? '5.1 Protección de Datos de Menores' : '5.1 Minor Data Protection' }}</h3>
+      <ul>
+        <li>{{ language === 'es' ? 'NO recopilamos información personal de niños menores de 13 años' : 'We do NOT collect personal information from children under 13 years old' }}</li>
+        <li>{{ language === 'es' ? 'NO requiere registro ni creación de cuentas' : 'Does NOT require registration or account creation' }}</li>
+        <li>{{ language === 'es' ? 'Los anuncios mostrados están configurados para audiencias familiares' : 'Displayed ads are configured for family audiences' }}</li>
+        <li>{{ language === 'es' ? 'Los anuncios NO están personalizados basados en el comportamiento del niño' : 'Ads are NOT personalized based on child behavior' }}</li>
+      </ul>
+      
+      <p>{{ language === 'es'
+        ? 'Si es padre o tutor legal y cree que su hijo ha proporcionado información personal, contáctenos de inmediato para que podamos tomar las medidas apropiadas.'
+        : 'If you are a parent or legal guardian and believe your child has provided personal information, please contact us immediately so we can take appropriate action.' }}
+      </p>
     </div>
 
-    <!-- No Ads or Tracking -->
-    <div class="section highlight">
-      <ion-icon name="eye-off" color="success"></ion-icon>
-      <h2>{{ getText('noAdsTitle') }}</h2>
+    <!-- Donations -->
+    <div class="section donations">
+      <h2>{{ language === 'es' ? '6. Donaciones' : '6. Donations' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Busy Minds ofrece la opción de realizar donaciones voluntarias a través de PayPal para apoyar el desarrollo continuo de la aplicación.'
+        : 'Busy Minds offers the option to make voluntary donations through PayPal to support the continued development of the application.' }}
+      </p>
+      
+      <h3>{{ language === 'es' ? '6.1 Procesamiento de Donaciones' : '6.1 Donation Processing' }}</h3>
+      <p>{{ language === 'es'
+        ? 'Todas las donaciones se procesan a través de PayPal (usuario: edav17). Busy Minds NO almacena ni tiene acceso a información financiera o de tarjetas de crédito.'
+        : 'All donations are processed through PayPal (user: edav17). Busy Minds does NOT store or have access to financial or credit card information.' }}
+      </p>
+      
+      <p>{{ language === 'es'
+        ? 'Al realizar una donación, usted acepta las políticas y términos de servicio de PayPal:'
+        : 'By making a donation, you agree to PayPal\'s policies and terms of service:' }}
+      </p>
       <ul>
-        <li>{{ getText('noAds1') }}</li>
-        <li>{{ getText('noAds2') }}</li>
-        <li>{{ getText('noAds3') }}</li>
-        <li>{{ getText('noAds4') }}</li>
+        <li><a href="https://www.paypal.com/privacy" target="_blank" rel="noopener">{{ language === 'es' ? 'Política de Privacidad de PayPal' : 'PayPal Privacy Policy' }}</a></li>
+        <li><a href="https://www.paypal.com/terms" target="_blank" rel="noopener">{{ language === 'es' ? 'Términos de Servicio de PayPal' : 'PayPal Terms of Service' }}</a></li>
       </ul>
+      
+      <p>{{ language === 'es'
+        ? 'Las donaciones son voluntarias y no otorgan funciones adicionales ni eliminan anuncios. Todas las donaciones son finales y no reembolsables.'
+        : 'Donations are voluntary and do not grant additional features or remove ads. All donations are final and non-refundable.' }}
+      </p>
+    </div>
+
+    <!-- Third Party Services -->
+    <div class="section">
+      <h2>{{ language === 'es' ? '7. Servicios de Terceros' : '7. Third-Party Services' }}</h2>
+      <p>{{ language === 'es'
+        ? 'La aplicación puede utilizar servicios de terceros para proporcionar funcionalidad:'
+        : 'The application may use third-party services to provide functionality:' }}
+      </p>
+      <ul>
+        <li><strong>Google AdSense:</strong> {{ language === 'es' ? 'Para mostrar anuncios publicitarios' : 'To display advertisements' }}</li>
+        <li><strong>PayPal:</strong> {{ language === 'es' ? 'Para procesar donaciones voluntarias' : 'To process voluntary donations' }}</li>
+        <li><strong>Pixabay:</strong> {{ language === 'es' ? 'Fuente de imágenes educativas libres de derechos' : 'Source of royalty-free educational images' }}</li>
+      </ul>
+      <p>{{ language === 'es'
+        ? 'Estos servicios tienen sus propias políticas de privacidad y operan bajo sus propios términos.'
+        : 'These services have their own privacy policies and operate under their own terms.' }}
+      </p>
+    </div>
+
+    <!-- Data Security -->
+    <div class="section">
+      <h2>{{ language === 'es' ? '8. Seguridad de Datos' : '8. Data Security' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Dado que no recopilamos información personal, el riesgo de compromiso de datos es mínimo. Cualquier preferencia almacenada localmente está protegida por las características de seguridad de su dispositivo.'
+        : 'Since we do not collect personal information, the risk of data compromise is minimal. Any locally stored preferences are protected by your device\'s security features.' }}
+      </p>
     </div>
 
     <!-- Your Rights -->
     <div class="section">
-      <h2>{{ getText('rightsTitle') }}</h2>
-      <p>{{ getText('rightsText') }}</p>
+      <h2>{{ language === 'es' ? '9. Sus Derechos' : '9. Your Rights' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Como no recopilamos información personal, no hay datos que acceder, corregir o eliminar. Puede eliminar las preferencias locales desinstalando la aplicación o borrando los datos de la aplicación desde la configuración de su dispositivo.'
+        : 'As we do not collect personal information, there is no data to access, correct, or delete. You can remove local preferences by uninstalling the application or clearing application data from your device settings.' }}
+      </p>
     </div>
 
     <!-- Changes to Privacy Policy -->
     <div class="section">
-      <h2>{{ getText('changesTitle') }}</h2>
-      <p>{{ getText('changesText') }}</p>
+      <h2>{{ language === 'es' ? '10. Cambios a esta Política' : '10. Changes to This Policy' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Podemos actualizar esta Política de Privacidad ocasionalmente. Le notificaremos sobre cambios significativos publicando la nueva política en esta página con una fecha de "última actualización" revisada.'
+        : 'We may update this Privacy Policy from time to time. We will notify you of significant changes by posting the new policy on this page with a revised "last updated" date.' }}
+      </p>
+      <p>{{ language === 'es'
+        ? 'Se le recomienda revisar esta Política periódicamente para estar informado sobre cómo protegemos su información.'
+        : 'You are advised to review this Policy periodically to stay informed about how we protect your information.' }}
+      </p>
     </div>
 
     <!-- Contact -->
-    <div class="section">
-      <h2>{{ getText('contactTitle') }}</h2>
-      <p>{{ getText('contactText') }}</p>
+    <div class="section contact">
+      <h2>{{ language === 'es' ? '11. Contacto' : '11. Contact' }}</h2>
+      <p>{{ language === 'es'
+        ? 'Si tiene preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad, puede contactarnos:'
+        : 'If you have questions, concerns, or requests related to this Privacy Policy, you can contact us:' }}
+      </p>
       <p class="contact-info">
-        <ion-icon name="mail" color="primary"></ion-icon>
+        <strong>{{ language === 'es' ? 'Email:' : 'Email:' }}</strong> 
         <a href="mailto:support@busyminds.app">support@busyminds.app</a>
+      </p>
+      <p class="contact-info">
+        <strong>{{ language === 'es' ? 'PayPal (Donaciones):' : 'PayPal (Donations):' }}</strong> edav17
       </p>
     </div>
 
     <!-- Summary Box -->
     <div class="summary-box">
-      <h3>{{ getText('summaryTitle') }}</h3>
+      <h3>{{ language === 'es' ? 'Resumen Ejecutivo' : 'Executive Summary' }}</h3>
       <ul>
-        <li>✅ {{ getText('summary1') }}</li>
-        <li>✅ {{ getText('summary2') }}</li>
-        <li>✅ {{ getText('summary3') }}</li>
-        <li>✅ {{ getText('summary4') }}</li>
-        <li>✅ {{ getText('summary5') }}</li>
+        <li>✅ {{ language === 'es' ? 'No recopilamos información personal identificable' : 'We do not collect personally identifiable information' }}</li>
+        <li>✅ {{ language === 'es' ? 'Almacenamiento local solo para preferencias' : 'Local storage only for preferences' }}</li>
+        <li>✅ {{ language === 'es' ? 'Uso de Google AdSense para anuncios' : 'Use of Google AdSense for advertising' }}</li>
+        <li>✅ {{ language === 'es' ? 'Cumplimiento con COPPA para protección de menores' : 'COPPA compliance for child protection' }}</li>
+        <li>✅ {{ language === 'es' ? 'Donaciones voluntarias a través de PayPal' : 'Voluntary donations through PayPal' }}</li>
+        <li>✅ {{ language === 'es' ? 'No requiere conexión a internet para funcionalidad principal' : 'No internet connection required for core functionality' }}</li>
       </ul>
+    </div>
+
+    <!-- Legal Notice -->
+    <div class="legal-notice">
+      <p>{{ language === 'es'
+        ? 'Esta Política de Privacidad constituye un acuerdo legal entre usted y Busy Minds. El uso continuo de la aplicación implica su aceptación de esta política.'
+        : 'This Privacy Policy constitutes a legal agreement between you and Busy Minds. Continued use of the application implies your acceptance of this policy.' }}
+      </p>
     </div>
 
   </div>

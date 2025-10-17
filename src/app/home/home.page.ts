@@ -34,6 +34,8 @@ export class HomePage {
     foodDesc: { es: 'Frutas y verduras', en: 'Fruits and vegetables' },
     settings: { es: 'Configuración', en: 'Settings' },
     settingsDesc: { es: 'Personaliza la app', en: 'Customize the app' },
+    donate: { es: 'Donar', en: 'Donate' },
+    donateDesc: { es: 'Apoya este proyecto', en: 'Support this project' },
     comingSoon: { es: '¡Próximamente!', en: 'Coming soon!' },
     comingSoonMessage: { es: '🎉 ¡Muy pronto tendremos más juegos para ti!', en: '🎉 More games coming soon!' }
   };
@@ -72,6 +74,12 @@ export class HomePage {
   toggleLanguage() {
     this.triggerHaptics();
     this.languageService.toggleLanguage();
+  }
+
+  openDonation() {
+    this.triggerHaptics();
+    // Open PayPal donation page
+    window.open('https://www.paypal.com/paypalme/edav17', '_blank');
   }
 
   private triggerHaptics() {

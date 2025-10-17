@@ -97,6 +97,15 @@
           <p>{{ getText('comingSoon') }}</p>
         </ion-card-content>
       </ion-card>
+
+      <!-- Donation Section -->
+      <ion-card class="menu-card donate-card" (click)="openDonation()" button>
+        <ion-card-content>
+          <div class="card-icon">💝</div>
+          <h2>{{ getText('donate') }}</h2>
+          <p>{{ getText('donateDesc') }}</p>
+        </ion-card-content>
+      </ion-card>
     </div>
   </div>
 </ion-content>
