@@ -1,24 +1,34 @@
-# Logo Instructions
+# 🌐 Web Logo Instructions
+
+## Purpose
+This logo is used for:
+- README.md header image
+- Web app favicon (browser tab icon)
+- Progressive Web App (PWA) icons
 
 ## Required Action
-Por favor, guarda la imagen del logo de Busy Minds (el cerebro colorido con las estrellas) como:
+Save the Busy Minds logo (colorful brain with stars) as:
 
-**Ubicación**: `busy-minds-logo.png` en esta carpeta (`src/assets/icon/`)
+**Location**: `busy-minds-logo.png` in this folder (`src/assets/icon/`)
 
-## Archivos que necesitas
-1. `busy-minds-logo.png` - Logo principal (mínimo 512x512px recomendado)
+## File Specifications
+- **Name**: `busy-minds-logo.png`
+- **Size**: 512x512px recommended (minimum 256x256px)
+- **Format**: PNG with transparency preferred
+- **Purpose**: Web display and favicon
 
-## Referencias actuales del logo:
-- `README.md` - línea con la imagen del logo
-- `src/index.html` - favicon 
-- Los iconos de la app móvil también deben ser actualizados cuando generes las plataformas
+## Current References
+This file is referenced in:
+- `README.md` - Header logo display
+- `src/index.html` - Favicon link
 
-## Generación de iconos para móvil
-Una vez que tengas el logo, puedes generar todos los tamaños necesarios con:
+---
 
-```bash
-npm install -g @capacitor/assets
-npx capacitor-assets generate --iconBackgroundColor '#FFFFFF' --iconBackgroundColorDark '#000000'
-```
+## 📱 Native Mobile App Icons
 
-Esto generará automáticamente todos los tamaños de iconos para iOS y Android.
+For native iOS and Android app icons, see:
+- **Documentation**: `ASSET_GENERATION.md` in project root
+- **Location**: Save as `resources/icon.png` (1024x1024px)
+- **Generate**: Run `npx @capacitor/assets generate`
+
+The web logo (this folder) and mobile icons (resources folder) are separate!
