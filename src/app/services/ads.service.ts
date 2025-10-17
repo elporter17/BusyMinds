@@ -16,13 +16,13 @@ export interface AdConfig {
 })
 export class AdsService {
   private config: AdConfig = {
-    enabled: false, // Cambia a true cuando tengas tu AdSense aprobado
-    adClient: 'ca-pub-XXXXXXXXXXXXXXXX', // Reemplaza con tu ID de AdSense
+    enabled: false, // ⚠️ Cambia a true cuando AdSense esté aprobado y tengas los Slot IDs
+    adClient: 'ca-pub-8346844101736245', // ✅ Tu ID de AdSense
     adSlots: {
-      header: '1234567890', // Reemplaza con tus slot IDs
-      footer: '1234567891',
-      sidebar: '1234567892',
-      inContent: '1234567893'
+      header: '1234567890', // ⚠️ Reemplaza con tu Slot ID real cuando crees las unidades
+      footer: '1234567891', // ⚠️ Reemplaza con tu Slot ID real cuando crees las unidades
+      sidebar: '1234567892', // ⚠️ Reemplaza con tu Slot ID real cuando crees las unidades
+      inContent: '1234567893' // ⚠️ Reemplaza con tu Slot ID real cuando crees las unidades
     }
   };
 
