@@ -26,6 +26,19 @@
 
 <body>
   <app-root></app-root>
+  
+  <!-- Monetag Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(registration => {
+          console.log('Monetag SW registered:', registration);
+        })
+        .catch(error => {
+          console.log('Monetag SW registration failed:', error);
+        });
+    }
+  </script>
 </body>
 
 </html>
