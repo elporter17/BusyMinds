@@ -352,14 +352,31 @@ El archivo `capacitor.config.ts` contiene la configuración:
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'colors-educational-app',
-  webDir: 'www',
-  bundledWebRuntime: false
+  appId: 'com.busyminds.smartkids',
+  appName: 'Busy Minds - Smart Kids',
+  webDir: 'www'
 };
 
 export default config;
 ```
+
+### Generación de Iconos de la App
+
+La aplicación ya incluye iconos PWA generados. Para generar iconos de iOS y Android:
+
+1. Añade la plataforma deseada:
+```bash
+ionic capacitor add android
+# o
+ionic capacitor add ios
+```
+
+2. Genera todos los iconos:
+```bash
+npx @capacitor/assets generate
+```
+
+El logo fuente se encuentra en `resources/icon.png`. Ver `LOGO_SETUP.md` para más detalles.
 
 ---
 
