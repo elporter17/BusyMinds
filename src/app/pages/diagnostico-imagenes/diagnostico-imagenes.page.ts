@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ImageCacheService } from '../../services/image-cache.service';
+import { LanguageService } from '../../services/language.service';
 
 interface DiagnosticImage {
   letter: string;
@@ -7,6 +8,7 @@ interface DiagnosticImage {
   url: string;
   localPath: string | null;
   downloaded: boolean;
+  language: string;
 }
 
 @Component({
@@ -20,20 +22,28 @@ export class DiagnosticoImagenesPage implements OnInit {
   loading = false;
   downloadedCount = 0;
   totalCount = 0;
+  currentLanguage: 'es' | 'en' = 'es';
 
-  constructor(private imageCacheService: ImageCacheService) { }
+  constructor(
+    private imageCacheService: ImageCacheService,
+    private languageService: LanguageService
+  ) { }
 
   async ngOnInit() {
+    this.currentLanguage = this.languageService.getCurrentLanguage();
     await this.loadImages();
   }
 
   async loadImages() {
     this.loading = true;
     this.images = [];
+    this.currentLanguage = this.imageCacheService.getCurrentLanguage();
     
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
     this.totalCount = letters.length * 3;
     this.downloadedCount = this.imageCacheService.getDownloadedImagesCount();
+
+    console.log(`🔍 Diagnóstico: Cargando imágenes para idioma ${this.currentLanguage}`);
 
     for (const letter of letters) {
       for (let level = 1; level <= 3; level++) {
@@ -46,11 +56,13 @@ export class DiagnosticoImagenesPage implements OnInit {
           level,
           url,
           localPath,
-          downloaded
+          downloaded,
+          language: this.currentLanguage
         });
       }
     }
 
+    console.log(`✅ Diagnóstico: ${this.downloadedCount} de ${this.totalCount} imágenes descargadas`);
     this.loading = false;
   }
 

@@ -52,22 +52,30 @@ export class AbcPage implements OnInit, OnDestroy {
     });
 
     // Subscribe to language changes
-    this.languageSubscription = this.languageService.currentLanguage$.subscribe(lang => {
+    this.languageSubscription = this.languageService.currentLanguage$.subscribe(async lang => {
+      console.log(`🌐 abc.page: Detectado cambio de idioma a ${lang}`);
       this.language = lang;
       this.imageStyleService.setLanguage(lang); // Actualizar idioma en el servicio
-      this.updateLetters();
+      
+      // Esperar un momento para que los servicios se sincronicen
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Actualizar las letras con el nuevo idioma
+      await this.updateLetters();
     });
 
     // Subscribe to image style changes
-    this.imageStyleSubscription = this.imageStyleService.imageStyle$.subscribe(style => {
+    this.imageStyleSubscription = this.imageStyleService.imageStyle$.subscribe(async style => {
+      console.log(`🎨 abc.page: Detectado cambio de estilo de imagen a ${style}`);
       this.currentImageStyle = style;
-      this.updateLetters();
+      await this.updateLetters();
     });
 
     // Subscribe to level changes
-    this.levelSubscription = this.imageStyleService.level$.subscribe(level => {
+    this.levelSubscription = this.imageStyleService.level$.subscribe(async level => {
+      console.log(`📊 abc.page: Detectado cambio de nivel a ${level}`);
       this.currentLevel = level;
-      this.updateLetters();
+      await this.updateLetters();
     });
 
     // Cargar letras inicialmente
@@ -87,14 +95,20 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   private async updateLetters() {
+    console.log(`🔄 abc.page: Actualizando letras para idioma ${this.language}, estilo ${this.currentImageStyle}, nivel ${this.currentLevel}`);
     this.isLoadingImages = true;
+    
+    // Obtener las letras del idioma actual
     const allLetters = this.imageStyleService.getAllLetters();
+    console.log(`📚 abc.page: Obtenidas ${allLetters.length} letras`);
     
     // Para imágenes reales, necesitamos cargarlas asíncronamente
     if (this.currentImageStyle === 'real') {
-       const lettersPromises = allLetters.map(async (letterData) => {
+      const lettersPromises = allLetters.map(async (letterData) => {
         const word = this.imageStyleService.getWordForLetter(letterData.letter);
         const image = await this.imageStyleService.getImageForWordAsync(word);
+        
+        console.log(`📷 Letra ${letterData.letter}: palabra="${word}", imagen="${image.substring(0, 50)}..."`);
         
         return {
           letter: letterData.letter,
@@ -104,7 +118,7 @@ export class AbcPage implements OnInit, OnDestroy {
       });
       
       this.letters = await Promise.all(lettersPromises);
-     } else {
+    } else {
       // Para emojis y drawings, carga síncrona
       this.letters = allLetters.map(letterData => {
         const word = this.imageStyleService.getWordForLetter(letterData.letter);
@@ -118,11 +132,14 @@ export class AbcPage implements OnInit, OnDestroy {
       });
     }
 
+    console.log(`✅ abc.page: ${this.letters.length} letras actualizadas`);
+
     // Si había una letra seleccionada, actualizarla
     if (this.selectedLetter) {
       const updatedLetter = this.letters.find(l => l.letter === this.selectedLetter!.letter);
       if (updatedLetter) {
         this.selectedLetter = updatedLetter;
+        console.log(`🔄 Letra seleccionada actualizada: ${this.selectedLetter.letter} - ${this.selectedLetter.word}`);
       }
     }
 

@@ -43,8 +43,8 @@ export class SettingsPage implements OnInit {
       en: 'Download Real Images'
     },
     downloadDescription: {
-      es: 'Descarga imágenes reales de Pixabay para usar sin internet (78 imágenes, ~20MB)',
-      en: 'Download real images from Pixabay for offline use (78 images, ~20MB)'
+      es: 'Descarga imágenes reales de Pixabay en AMBOS idiomas (156 imágenes: 78 español + 78 inglés, ~40MB total)',
+      en: 'Download real images from Pixabay in BOTH languages (156 images: 78 Spanish + 78 English, ~40MB total)'
     },
     downloadButton: {
       es: 'Descargar Ahora',
@@ -141,7 +141,17 @@ export class SettingsPage implements OnInit {
   ngOnInit() {
     // Suscribirse al idioma
     this.languageService.currentLanguage$.subscribe(lang => {
+      console.log(`🌐 settings.page: Detectado cambio de idioma a ${lang}`);
       this.language = lang;
+      
+      // Sincronizar con ImageStyleService
+      this.imageStyleService.setLanguage(lang);
+      
+      // Sincronizar con ImageCacheService
+      this.imageCacheService.setLanguage(lang);
+      
+      // Actualizar conteo de imágenes descargadas para el nuevo idioma
+      this.updateDownloadedCount();
     });
 
     // Suscribirse a los cambios de estilo
@@ -170,6 +180,11 @@ export class SettingsPage implements OnInit {
   updateDownloadedCount() {
     this.downloadedCount = this.imageCacheService.getDownloadedImagesCount();
     this.totalCount = this.imageCacheService.getTotalImagesCount();
+    
+    const esCount = this.imageCacheService.getDownloadedImagesCountByLanguage('es');
+    const enCount = this.imageCacheService.getDownloadedImagesCountByLanguage('en');
+    
+    console.log(`📊 Imágenes descargadas: Total=${this.downloadedCount}/${this.totalCount}, ES=${esCount}/78, EN=${enCount}/78`);
   }
 
   getText(key: string): string {
@@ -194,7 +209,9 @@ export class SettingsPage implements OnInit {
     if (this.isDownloading) return;
 
     const loading = await this.loadingController.create({
-      message: this.language === 'es' ? 'Buscando y descargando imágenes de Pixabay...' : 'Searching and downloading images from Pixabay...',
+      message: this.language === 'es' 
+        ? 'Buscando y descargando imágenes en ESPAÑOL e INGLÉS...' 
+        : 'Searching and downloading images in SPANISH and ENGLISH...',
       spinner: 'crescent',
       backdropDismiss: false
     });
@@ -203,25 +220,37 @@ export class SettingsPage implements OnInit {
     this.isDownloading = true;
 
     try {
-      console.log('🚀 Iniciando descarga automática desde Pixabay...');
-      console.log(`🌐 Idioma actual: ${this.language}`);
+      console.log('🚀 Iniciando descarga automática desde Pixabay en AMBOS idiomas...');
+      console.log(`🌐 Idioma de interfaz actual: ${this.language}`);
       
-      // Asegurarse de que el servicio tenga el idioma correcto
-      this.imageCacheService.setLanguage(this.language);
+      // Obtener ambas bases de datos (español e inglés)
+      const currentLang = this.language;
       
-      // Siempre buscar y descargar (proceso completo automático)
-      const letterDatabase = this.imageStyleService.getLetterDatabase();
-      console.log(`📚 Base de datos cargada: ${letterDatabase.length} letras`);
-      console.log(`📝 Primera letra:`, letterDatabase[0]);
+      // Base de datos en español
+      this.imageStyleService.setLanguage('es');
+      const letterDatabaseES = this.imageStyleService.getLetterDatabase();
+      console.log(`📚 Base de datos ESPAÑOL cargada: ${letterDatabaseES.length} letras`);
       
-      await this.imageCacheService.searchAndDownloadAllImages(letterDatabase);
+      // Base de datos en inglés
+      this.imageStyleService.setLanguage('en');
+      const letterDatabaseEN = this.imageStyleService.getLetterDatabase();
+      console.log(`📚 Base de datos INGLÉS cargada: ${letterDatabaseEN.length} letras`);
+      
+      // Restaurar idioma de interfaz
+      this.imageStyleService.setLanguage(currentLang);
+      
+      // Descargar imágenes en AMBOS idiomas
+      await this.imageCacheService.searchAndDownloadAllImages(letterDatabaseES, letterDatabaseEN);
       
       await loading.dismiss();
       this.updateDownloadedCount();
       
+      const esCount = this.imageCacheService.getDownloadedImagesCountByLanguage('es');
+      const enCount = this.imageCacheService.getDownloadedImagesCountByLanguage('en');
+      
       const toast = await this.toastController.create({
-        message: this.getText('downloadComplete') + ` (${this.downloadedCount}/${this.totalCount})`,
-        duration: 3000,
+        message: this.getText('downloadComplete') + `\n🇪🇸 Español: ${esCount}/78\n🇺🇸 English: ${enCount}/78\n📊 Total: ${this.downloadedCount}/156`,
+        duration: 5000,
         position: 'bottom',
         color: 'success'
       });

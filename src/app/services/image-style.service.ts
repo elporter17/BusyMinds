@@ -403,12 +403,21 @@ export class ImageStyleService {
   }
 
   setLanguage(language: 'es' | 'en'): void {
-    console.log(`🌐 Cambiando idioma a: ${language}`);
+    console.log(`🌐 ImageStyleService: Cambiando idioma de ${this.currentLanguage} a ${language}`);
+    
+    if (this.currentLanguage === language) {
+      console.log(`⚠️ El idioma ya es ${language}, no es necesario cambiar`);
+      return;
+    }
+    
     this.currentLanguage = language;
     localStorage.setItem('language', language);
+    
     // Sincronizar el idioma con el servicio de caché de imágenes
     this.imageCacheService.setLanguage(language);
+    
     // Pre-cargar URLs de Pixabay para el nuevo idioma
+    console.log(`🔄 Precargando URLs de Pixabay para idioma: ${language}`);
     this.preloadPixabayImages();
   }
 

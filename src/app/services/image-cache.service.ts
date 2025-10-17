@@ -50,7 +50,12 @@ export class ImageCacheService {
   }
 
   public setLanguage(lang: 'es' | 'en') {
+    console.log(`🌐 ImageCacheService: Cambiando idioma de ${this.currentLanguage} a ${lang}`);
     this.currentLanguage = lang;
+  }
+
+  public getCurrentLanguage(): 'es' | 'en' {
+    return this.currentLanguage;
   }
 
   private getImageUrls(): { [key: string]: { [level: number]: string } } {
@@ -70,7 +75,10 @@ export class ImageCacheService {
 
     for (const [key, status] of statusMap.entries()) {
       if (status.downloaded) {
-        const fileName = `${status.letter}_${status.level}.jpg`;
+        // Extraer el idioma de la clave o usar el idioma actual
+        const keyParts = key.split('_');
+        const lang = keyParts.length === 3 ? keyParts[2] : this.currentLanguage;
+        const fileName = `${status.letter}_${status.level}_${lang}.jpg`;
         try {
           // Intentar leer el archivo para verificar que existe
           await Filesystem.readFile({
@@ -225,10 +233,11 @@ export class ImageCacheService {
   }
 
   /**
-   * Buscar URLs de Pixabay y descargar todas las imágenes en un solo paso
-   * @param letterDatabase Base de datos de letras con palabras
+   * Buscar URLs de Pixabay y descargar todas las imágenes en AMBOS idiomas
+   * @param letterDatabaseES Base de datos de letras en español
+   * @param letterDatabaseEN Base de datos de letras en inglés
    */
-  async searchAndDownloadAllImages(letterDatabase: any[]): Promise<void> {
+  async searchAndDownloadAllImages(letterDatabaseES: any[], letterDatabaseEN: any[]): Promise<void> {
     if (this.isDownloading) {
       return;
     }
@@ -237,11 +246,28 @@ export class ImageCacheService {
       this.isDownloading = true;
       this.downloadProgressSubject.next(0);
 
-      console.log('🔍 Paso 1: Buscando URLs en Pixabay...');
-      await this.preloadPixabayUrls(letterDatabase);
+      const currentLang = this.currentLanguage; // Guardar idioma actual
+
+      console.log('🔍 Paso 1: Buscando URLs en Pixabay para ESPAÑOL...');
+      this.currentLanguage = 'es';
+      await this.preloadPixabayUrls(letterDatabaseES);
       
-      console.log('📥 Paso 2: Descargando imágenes...');
+      console.log('🔍 Paso 2: Buscando URLs en Pixabay para INGLÉS...');
+      this.currentLanguage = 'en';
+      await this.preloadPixabayUrls(letterDatabaseEN);
+      
+      console.log('📥 Paso 3: Descargando imágenes en ESPAÑOL...');
+      this.currentLanguage = 'es';
       await this.downloadAllImagesInternal();
+
+      console.log('📥 Paso 4: Descargando imágenes en INGLÉS...');
+      this.currentLanguage = 'en';
+      await this.downloadAllImagesInternal();
+
+      // Restaurar idioma original
+      this.currentLanguage = currentLang;
+      
+      console.log(`✅ Descarga completa en ambos idiomas. Total: ${this.getDownloadedImagesCount()} imágenes`);
     } finally {
       this.isDownloading = false;
       this.downloadProgressSubject.next(100);
@@ -326,7 +352,7 @@ export class ImageCacheService {
   }
 
   private async downloadImage(letter: string, level: number): Promise<void> {
-    const key = `${letter}_${level}`;
+    const key = `${letter}_${level}_${this.currentLanguage}`;
     const url = this.getImageUrls()[letter]?.[level];
 
     if (!url) {
@@ -345,7 +371,8 @@ export class ImageCacheService {
       
       const base64Data = await this.blobToBase64(blob);
       
-      const fileName = `${letter}_${level}.jpg`;
+      // Incluir idioma en el nombre del archivo
+      const fileName = `${letter}_${level}_${this.currentLanguage}.jpg`;
       const result = await Filesystem.writeFile({
         path: `images/${fileName}`,
         data: base64Data,
@@ -383,13 +410,14 @@ export class ImageCacheService {
   }
 
   async getLocalImagePath(letter: string, level: number): Promise<string | null> {
-    const key = `${letter}_${level}`;
+    const key = `${letter}_${level}_${this.currentLanguage}`;
     const statusMap = this.downloadStatusSubject.value;
     const status = statusMap.get(key);
 
     if (status?.downloaded && status.localPath) {
       try {
-        const fileName = `${letter}_${level}.jpg`;
+        // Incluir idioma en el nombre del archivo
+        const fileName = `${letter}_${level}_${this.currentLanguage}.jpg`;
         const result = await Filesystem.readFile({
           path: `images/${fileName}`,
           directory: Directory.Data
@@ -409,7 +437,7 @@ export class ImageCacheService {
   }
 
   isImageDownloaded(letter: string, level: number): boolean {
-    const key = `${letter}_${level}`;
+    const key = `${letter}_${level}_${this.currentLanguage}`;
     const statusMap = this.downloadStatusSubject.value;
     return statusMap.get(key)?.downloaded || false;
   }
@@ -426,7 +454,24 @@ export class ImageCacheService {
   }
 
   getTotalImagesCount(): number {
-    return Object.keys(this.getImageUrls()).length * 3;
+    // Total = 26 letras × 3 niveles × 2 idiomas = 156 imágenes
+    return 26 * 3 * 2;
+  }
+
+  getTotalImagesCountForLanguage(): number {
+    // Por idioma = 26 letras × 3 niveles = 78 imágenes
+    return 26 * 3;
+  }
+
+  getDownloadedImagesCountByLanguage(lang: 'es' | 'en'): number {
+    const statusMap = this.downloadStatusSubject.value;
+    let count = 0;
+    for (const [key, status] of statusMap.entries()) {
+      if (status.downloaded && key.endsWith(`_${lang}`)) {
+        count++;
+      }
+    }
+    return count;
   }
 
   getAllImageInfo(): Array<{ letter: string; level: number; url: string }> {
@@ -448,7 +493,10 @@ export class ImageCacheService {
       const statusMap = this.downloadStatusSubject.value;
       for (const [key, status] of statusMap.entries()) {
         if (status.downloaded) {
-          const fileName = `${status.letter}_${status.level}.jpg`;
+          // Extraer el idioma de la clave o usar ambos idiomas
+          const keyParts = key.split('_');
+          const lang = keyParts.length === 3 ? keyParts[2] : this.currentLanguage;
+          const fileName = `${status.letter}_${status.level}_${lang}.jpg`;
           try {
             await Filesystem.deleteFile({
               path: `images/${fileName}`,
