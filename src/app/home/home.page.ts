@@ -18,11 +18,16 @@ interface Translations {
   standalone: false,
 })
 export class HomePage {
+  
+  showInfo = false; // Para el collapsible de información
 
   private translations: Translations = {
     title: { es: 'Mi App Educativa', en: 'My Educational App' },
     greeting: { es: '¡Hola! 👋', en: 'Hello! 👋' },
     subtitle: { es: '¿Qué quieres aprender hoy?', en: 'What do you want to learn today?' },
+    
+    // Collapsible Info
+    moreInfo: { es: 'Ver más información', en: 'See more information' },
     
     // About Section
     aboutTitle: { es: 'Acerca de Busy Minds', en: 'About Busy Minds' },
@@ -98,6 +103,11 @@ export class HomePage {
       color: 'primary'
     });
     toast.present();
+  }
+
+  toggleInfo() {
+    this.triggerHaptics();
+    this.showInfo = !this.showInfo;
   }
 
   toggleLanguage() {

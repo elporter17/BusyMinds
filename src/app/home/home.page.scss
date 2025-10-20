@@ -185,6 +185,7 @@ ion-content.main-content {
   cursor: pointer;
   margin: 0;
   height: 140px;
+  position: relative; // Para el badge
   
   ion-card-content {
     text-align: center;
@@ -223,6 +224,67 @@ ion-content.main-content {
   &:active {
     transform: translateY(-2px) scale(0.98);
     transition: transform 0.05s ease;
+  }
+}
+
+// Badge "Próximamente"
+.coming-soon-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(45deg, #ff6b9d, #ffc371);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 10;
+  animation: pulse 2s infinite;
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+}
+
+// Card de información colapsable
+.info-card {
+  margin-top: 30px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  
+  .info-toggle-btn {
+    width: 100%;
+    --color: #667eea;
+    --background: transparent;
+    margin: 0;
+    height: 50px;
+    font-weight: 600;
+    text-transform: none;
+    
+    ion-icon {
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+  }
+  
+  .educational-content {
+    animation: slideDown 0.3s ease-out;
+    padding-top: 0;
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   }
 }
 

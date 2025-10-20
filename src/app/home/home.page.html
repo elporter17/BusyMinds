@@ -20,13 +20,111 @@
   </ion-header>
 
   <div class="container">
-    <!-- Hero Section with Educational Content -->
+    <!-- Hero Section Simple -->
     <div class="welcome-section">
       <h1>{{ getText('greeting') }}</h1>
       <p>{{ getText('subtitle') }}</p>
+    </div>
+
+    <!-- Menu Grid - PRINCIPAL -->
+    <div class="menu-grid">
+      <!-- ABC Section -->
+      <ion-card class="menu-card abc-card" (click)="navigateTo('/abc')" button>
+        <ion-card-content>
+          <div class="card-icon">🔤</div>
+          <h2>ABC</h2>
+          <p>{{ getText('abc') }}</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Numbers Section -->
+      <ion-card class="menu-card numbers-card" (click)="navigateTo('/numbers')" button>
+        <ion-card-content>
+          <div class="card-icon">🔢</div>
+          <h2>{{ getText('numbers') }}</h2>
+          <p>{{ getText('numbersDesc') }}</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Colors Section -->
+      <ion-card class="menu-card colors-card" (click)="comingSoon()" button>
+        <ion-card-content>
+          <div class="card-icon">🎨</div>
+          <h2>{{ getText('colors') }}</h2>
+          <p>{{ getText('colorsDesc') }}</p>
+          <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Animals Section -->
+      <ion-card class="menu-card animals-card" (click)="comingSoon()" button>
+        <ion-card-content>
+          <div class="card-icon">🐶</div>
+          <h2>{{ getText('animals') }}</h2>
+          <p>{{ getText('animalsDesc') }}</p>
+          <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Food Section -->
+      <ion-card class="menu-card food-card" (click)="comingSoon()" button>
+        <ion-card-content>
+          <div class="card-icon">🍎</div>
+          <h2>{{ getText('food') }}</h2>
+          <p>{{ getText('foodDesc') }}</p>
+          <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Quiz Section -->
+      <ion-card class="menu-card quiz-card" (click)="comingSoon()" button>
+        <ion-card-content>
+          <div class="card-icon">❓</div>
+          <h2>Quiz</h2>
+          <p>{{ getText('comingSoon') }}</p>
+          <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Settings Section -->
+      <ion-card class="menu-card settings-card" (click)="navigateTo('/settings')" button>
+        <ion-card-content>
+          <div class="card-icon">⚙️</div>
+          <h2>{{ getText('settings') }}</h2>
+          <p>{{ getText('settingsDesc') }}</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Donation Section -->
+      <ion-card class="menu-card donate-card" (click)="openDonation()" button>
+        <ion-card-content>
+          <div class="card-icon">�</div>
+          <h2>{{ getText('donate') }}</h2>
+          <p>{{ getText('donateDesc') }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Información Educativa - COLLAPSIBLE -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-button 
+            fill="clear" 
+            size="large" 
+            expand="block" 
+            (click)="toggleInfo()"
+            class="info-toggle-btn">
+            <ion-icon 
+              slot="start" 
+              [name]="showInfo ? 'chevron-up' : 'chevron-down'">
+            </ion-icon>
+            {{ getText('moreInfo') }}
+          </ion-button>
+        </ion-card-title>
+      </ion-card-header>
       
-      <!-- SEO/AdSense Content Section -->
-      <div class="educational-content">
+      <ion-card-content *ngIf="showInfo" class="educational-content">
         <h2>{{ getText('aboutTitle') }}</h2>
         <p>{{ getText('aboutDescription1') }}</p>
         <p>{{ getText('aboutDescription2') }}</p>
@@ -65,91 +163,8 @@
           <h3>{{ getText('ageTitle') }}</h3>
           <p>{{ getText('ageDescription') }}</p>
         </div>
-      </div>
-    </div>
-
-    <div class="menu-grid">
-      <!-- ABC Section -->
-      <ion-card class="menu-card abc-card" (click)="navigateTo('/abc')" button>
-        <ion-card-content>
-          <div class="card-icon">🔤</div>
-          <h2>ABC</h2>
-          <p>{{ getText('abc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Numbers Section -->
-      <ion-card class="menu-card numbers-card" (click)="navigateTo('/numbers')" button>
-        <ion-card-content>
-          <div class="card-icon">🔢</div>
-          <h2>{{ getText('numbers') }}</h2>
-          <p>{{ getText('numbersDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Colors Section -->
-      <ion-card class="menu-card colors-card" (click)="navigateTo('/colors')" button>
-        <ion-card-content>
-          <div class="card-icon">🎨</div>
-          <h2>{{ getText('colors') }}</h2>
-          <p>{{ getText('colorsDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Animals Section -->
-      <ion-card class="menu-card animals-card" (click)="navigateTo('/animals')" button>
-        <ion-card-content>
-          <div class="card-icon">🐶</div>
-          <h2>{{ getText('animals') }}</h2>
-          <p>{{ getText('animalsDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Food Section -->
-      <ion-card class="menu-card food-card" (click)="navigateTo('/food')" button>
-        <ion-card-content>
-          <div class="card-icon">🍎</div>
-          <h2>{{ getText('food') }}</h2>
-          <p>{{ getText('foodDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Settings Section -->
-      <ion-card class="menu-card settings-card" (click)="navigateTo('/settings')" button>
-        <ion-card-content>
-          <div class="card-icon">⚙️</div>
-          <h2>{{ getText('settings') }}</h2>
-          <p>{{ getText('settingsDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Image Test Section (Temporal) -->
-      <ion-card class="menu-card test-card" (click)="navigateTo('/image-test')" button>
-        <ion-card-content>
-          <div class="card-icon">🔍</div>
-          <h2>Test Imágenes</h2>
-          <p>Ver imágenes descargadas</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Quiz Section (Future) -->
-      <ion-card class="menu-card quiz-card" (click)="comingSoon()" button>
-        <ion-card-content>
-          <div class="card-icon">❓</div>
-          <h2>Quiz</h2>
-          <p>{{ getText('comingSoon') }}</p>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Donation Section -->
-      <ion-card class="menu-card donate-card" (click)="openDonation()" button>
-        <ion-card-content>
-          <div class="card-icon">💝</div>
-          <h2>{{ getText('donate') }}</h2>
-          <p>{{ getText('donateDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
-    </div>
+      </ion-card-content>
+    </ion-card>
   </div>
 
   <!-- Monetag Native Ad (Discreto) -->
