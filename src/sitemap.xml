@@ -7,7 +7,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://busymindskids.com/</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <mobile:mobile/>
@@ -15,10 +15,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/"/>
   </url>
   
-  <!-- ABC Page -->
+  <!-- ABC Learning Page -->
   <url>
     <loc>https://busymindskids.com/abc</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -26,10 +26,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/abc"/>
   </url>
   
-  <!-- Numbers Page -->
+  <!-- Numbers Learning Page -->
   <url>
     <loc>https://busymindskids.com/numbers</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -37,10 +37,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/numbers"/>
   </url>
   
-  <!-- Colors Page -->
+  <!-- Colors Learning Page -->
   <url>
     <loc>https://busymindskids.com/colors</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <mobile:mobile/>
@@ -48,10 +48,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/colors"/>
   </url>
   
-  <!-- Animals Page -->
+  <!-- Animals Learning Page -->
   <url>
     <loc>https://busymindskids.com/animals</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <mobile:mobile/>
@@ -59,10 +59,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/animals"/>
   </url>
   
-  <!-- Food Page -->
+  <!-- Food Learning Page -->
   <url>
     <loc>https://busymindskids.com/food</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <mobile:mobile/>
@@ -73,7 +73,7 @@
   <!-- Settings Page -->
   <url>
     <loc>https://busymindskids.com/settings</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <mobile:mobile/>
@@ -82,9 +82,9 @@
   <!-- Privacy Policy Page -->
   <url>
     <loc>https://busymindskids.com/privacy-policy</loc>
-    <lastmod>2025-10-17</lastmod>
+    <lastmod>2025-10-19</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
     <mobile:mobile/>
     <xhtml:link rel="alternate" hreflang="es" href="https://busymindskids.com/privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://busymindskids.com/privacy-policy"/>

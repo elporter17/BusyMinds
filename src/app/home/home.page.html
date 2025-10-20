@@ -20,9 +20,52 @@
   </ion-header>
 
   <div class="container">
+    <!-- Hero Section with Educational Content -->
     <div class="welcome-section">
       <h1>{{ getText('greeting') }}</h1>
       <p>{{ getText('subtitle') }}</p>
+      
+      <!-- SEO/AdSense Content Section -->
+      <div class="educational-content">
+        <h2>{{ getText('aboutTitle') }}</h2>
+        <p>{{ getText('aboutDescription1') }}</p>
+        <p>{{ getText('aboutDescription2') }}</p>
+        
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3>🎯 {{ getText('featureTitle1') }}</h3>
+            <p>{{ getText('featureDesc1') }}</p>
+          </div>
+          <div class="feature-item">
+            <h3>🧠 {{ getText('featureTitle2') }}</h3>
+            <p>{{ getText('featureDesc2') }}</p>
+          </div>
+          <div class="feature-item">
+            <h3>🔒 {{ getText('featureTitle3') }}</h3>
+            <p>{{ getText('featureDesc3') }}</p>
+          </div>
+          <div class="feature-item">
+            <h3>🌍 {{ getText('featureTitle4') }}</h3>
+            <p>{{ getText('featureDesc4') }}</p>
+          </div>
+        </div>
+        
+        <div class="benefits-section">
+          <h3>{{ getText('benefitsTitle') }}</h3>
+          <ul class="benefits-list">
+            <li>{{ getText('benefit1') }}</li>
+            <li>{{ getText('benefit2') }}</li>
+            <li>{{ getText('benefit3') }}</li>
+            <li>{{ getText('benefit4') }}</li>
+            <li>{{ getText('benefit5') }}</li>
+          </ul>
+        </div>
+        
+        <div class="age-info">
+          <h3>{{ getText('ageTitle') }}</h3>
+          <p>{{ getText('ageDescription') }}</p>
+        </div>
+      </div>
     </div>
 
     <div class="menu-grid">
