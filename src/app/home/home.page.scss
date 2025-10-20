@@ -31,7 +31,7 @@ ion-content.main-content {
 
 .container {
   padding: 20px;
-  max-width: 600px;
+  max-width: 1200px; // Aumentamos para acomodar sidebar
   margin: 0 auto;
 }
 
@@ -428,6 +428,130 @@ ion-content.main-content {
   .welcome-section .educational-content {
     .features-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// ===== NUEVO LAYOUT: MENÚ + SIDEBAR ===== //
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px; // Menú principal + sidebar
+  gap: 30px;
+  align-items: start;
+  
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr; // En tablet/móvil: una columna
+    gap: 20px;
+  }
+}
+
+.menu-section {
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    padding: 10px 0;
+    
+    @media (max-width: 576px) {
+      grid-template-columns: repeat(2, 1fr); // 2 columnas en móvil
+      gap: 12px;
+    }
+    
+    @media (max-width: 400px) {
+      grid-template-columns: 1fr; // 1 columna en pantallas muy pequeñas
+    }
+  }
+}
+
+.info-sidebar {
+  position: sticky;
+  top: 20px; // Se mantiene visible al hacer scroll
+  
+  @media (max-width: 992px) {
+    position: static; // En móvil no sticky
+    order: 2; // Se va al final
+  }
+  
+  .educational-sidebar-card {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    
+    .sidebar-title {
+      font-size: 1.1rem;
+      color: var(--ion-color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      ion-icon {
+        font-size: 1.3rem;
+      }
+    }
+    
+    .educational-content {
+      h3 {
+        color: var(--ion-color-primary);
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      
+      h4 {
+        font-size: 0.95rem;
+        margin: 12px 0 4px 0;
+        color: #555;
+        font-weight: 500;
+      }
+      
+      p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: #666;
+        margin-bottom: 8px;
+      }
+    }
+  }
+}
+
+// Ajustes responsive para la sidebar
+@media (max-width: 992px) {
+  .info-sidebar {
+    .educational-sidebar-card {
+      .educational-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        
+        h3 {
+          grid-column: 1 / -1; // El título ocupa toda la fila
+        }
+        
+        div {
+          background: rgba(var(--ion-color-light-rgb), 0.3);
+          padding: 10px;
+          border-radius: 8px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .info-sidebar {
+    .educational-sidebar-card {
+      .educational-content {
+        grid-template-columns: 1fr; // En móvil: una columna
+        
+        h4 {
+          font-size: 0.9rem;
+        }
+        
+        p {
+          font-size: 0.8rem;
+        }
+      }
     }
   }
 }

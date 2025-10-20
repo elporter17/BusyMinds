@@ -26,48 +26,43 @@
       <p>{{ getText('subtitle') }}</p>
     </div>
 
-    <!-- Descripción Educativa Visible - SIEMPRE VISIBLE para AdSense -->
-    <ion-card class="educational-intro-card">
-      <ion-card-content>
-        <h2>Aprendizaje Educativo para Niños</h2>
-        <p>Nuestra aplicación educativa está diseñada específicamente para apoyar el desarrollo cognitivo y lingüístico de los niños mediante metodologías pedagógicas comprobadas.</p>
-        <p>Cada actividad ha sido cuidadosamente desarrollada para estimular diferentes áreas del aprendizaje: reconocimiento de letras, comprensión numérica, y desarrollo del vocabulario.</p>
-      </ion-card-content>
-    </ion-card>
+    <!-- Layout Principal: Menu + Info Lateral -->
+    <div class="main-layout">
+      
+      <!-- Menu Grid - PRINCIPAL -->
+      <div class="menu-section">
+        <div class="menu-grid">
+          <!-- ABC Section -->
+          <ion-card class="menu-card abc-card" (click)="navigateTo('/abc')" button>
+            <ion-card-content>
+              <div class="card-icon">🔤</div>
+              <h2>ABC</h2>
+              <p>{{ getText('abc') }}</p>
+            </ion-card-content>
+          </ion-card>
 
-    <!-- Menu Grid - PRINCIPAL -->
-    <div class="menu-grid">
-      <!-- ABC Section -->
-      <ion-card class="menu-card abc-card" (click)="navigateTo('/abc')" button>
-        <ion-card-content>
-          <div class="card-icon">🔤</div>
-          <h2>ABC</h2>
-          <p>{{ getText('abc') }}</p>
-        </ion-card-content>
-      </ion-card>
+          <!-- Numbers Section -->
+          <ion-card class="menu-card numbers-card" (click)="navigateTo('/numbers')" button>
+            <ion-card-content>
+              <div class="card-icon">🔢</div>
+              <h2>{{ getText('numbers') }}</h2>
+              <p>{{ getText('numbersDesc') }}</p>
+            </ion-card-content>
+          </ion-card>
 
-      <!-- Numbers Section -->
-      <ion-card class="menu-card numbers-card" (click)="navigateTo('/numbers')" button>
-        <ion-card-content>
-          <div class="card-icon">🔢</div>
-          <h2>{{ getText('numbers') }}</h2>
-          <p>{{ getText('numbersDesc') }}</p>
-        </ion-card-content>
-      </ion-card>
+          <!-- Colors Section -->
+          <ion-card class="menu-card colors-card" (click)="comingSoon()" button>
+            <ion-card-content>
+              <div class="card-icon">🎨</div>
+              <h2>{{ getText('colors') }}</h2>
+              <p>{{ getText('colorsDesc') }}</p>
+              <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
+            </ion-card-content>
+          </ion-card>
 
-      <!-- Colors Section -->
-      <ion-card class="menu-card colors-card" (click)="comingSoon()" button>
-        <ion-card-content>
-          <div class="card-icon">🎨</div>
-          <h2>{{ getText('colors') }}</h2>
-          <p>{{ getText('colorsDesc') }}</p>
-          <div class="coming-soon-badge">{{ getText('comingSoon') }}</div>
-        </ion-card-content>
-      </ion-card>
-
-      <!-- Animals Section -->
-      <ion-card class="menu-card animals-card" (click)="comingSoon()" button>
-        <ion-card-content>
+          <!-- Animals Section -->
+          <ion-card class="menu-card animals-card" (click)="comingSoon()" button>
+            <ion-card-content>
           <div class="card-icon">🐶</div>
           <h2>{{ getText('animals') }}</h2>
           <p>{{ getText('animalsDesc') }}</p>
@@ -112,9 +107,42 @@
           <p>{{ getText('donateDesc') }}</p>
         </ion-card-content>
       </ion-card>
+        </div> <!-- Cierre de menu-grid -->
+      </div> <!-- Cierre de menu-section -->
+
+    <!-- Información Educativa Lateral - SIEMPRE VISIBLE para AdSense -->
+    <div class="info-sidebar">
+      <ion-card class="educational-sidebar-card">
+        <ion-card-header>
+          <ion-card-title class="sidebar-title">
+            <ion-icon name="school-outline"></ion-icon>
+            Información Educativa
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="educational-content">
+            <h3>Acerca de Busy Minds</h3>
+            <p>Aplicación educativa diseñada para niños de 2 a 6 años. Nuestro objetivo es hacer que el aprendizaje sea divertido, interactivo y seguro.</p>
+            
+            <h4>🔤 Aprendizaje del Alfabeto</h4>
+            <p>Reconocimiento de letras con pronunciación clara y palabras asociadas.</p>
+            
+            <h4>🔢 Matemáticas Básicas</h4>
+            <p>Conteo, números y conceptos matemáticos fundamentales.</p>
+            
+            <h4>🎨 Desarrollo Creativo</h4>
+            <p>Colores, formas y expresión artística para estimular la creatividad.</p>
+            
+            <h4>📚 Metodología Pedagógica</h4>
+            <p>Basada en principios de aprendizaje temprano y desarrollo cognitivo infantil.</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
     </div>
 
-    <!-- Información Educativa - COLLAPSIBLE -->
+    </div>
+
+    <!-- Información Educativa Detallada - COLLAPSIBLE ADICIONAL -->
     <ion-card class="info-card">
       <ion-card-header>
         <ion-card-title>
@@ -174,7 +202,8 @@
         </div>
       </ion-card-content>
     </ion-card>
-  </div>
+    
+  </div> <!-- Cierre del container -->
 
   <!-- Monetag Native Ad (Discreto) -->
   <div class="ad-container">
