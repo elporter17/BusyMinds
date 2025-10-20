@@ -10,7 +10,7 @@ interface Translations {
     en: string;
   };
 }
-
+//enviando un cambio
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
