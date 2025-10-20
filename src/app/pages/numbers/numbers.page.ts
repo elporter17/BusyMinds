@@ -3,6 +3,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../../services/language.service';
 import { NumbersDataService, NumberData, Level } from '../../services/numbers-data.service';
 import { SpeechService } from '../../services/speech';
+import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -60,6 +61,7 @@ export class NumbersPage implements OnInit, OnDestroy {
     public languageService: LanguageService,
     private numbersDataService: NumbersDataService,
     private speechService: SpeechService,
+    private enhancedSpeechService: EnhancedSpeechService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -138,13 +140,31 @@ export class NumbersPage implements OnInit, OnDestroy {
   speakNumberOnly() {
     if (!this.selectedNumber) return;
     this.triggerHaptics();
-    this.speechService.speakText(this.selectedNumber.number.toString(), this.language);
+    // Usar el servicio mejorado para números
+    this.enhancedSpeechService.speakText(
+      this.selectedNumber.number.toString(), 
+      this.language,
+      { quality: 'high', rate: 0.7, pitch: 1.1 }
+    ).catch(error => {
+      console.error('Error pronunciando número:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakText(this.selectedNumber!.number.toString(), this.language);
+    });
   }
 
   speakWordOnly() {
     if (!this.selectedNumber) return;
     this.triggerHaptics();
-    this.speechService.speakText(this.selectedNumber.word, this.language);
+    // Usar el servicio mejorado para palabras de números
+    this.enhancedSpeechService.speakText(
+      this.selectedNumber.word, 
+      this.language,
+      { quality: 'high', rate: 0.8, pitch: 1.0 }
+    ).catch(error => {
+      console.error('Error pronunciando palabra:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakText(this.selectedNumber!.word, this.language);
+    });
   }
 
   private triggerHaptics() {
@@ -157,8 +177,16 @@ export class NumbersPage implements OnInit, OnDestroy {
   }
 
   private speakNumber(number: NumberItem) {
-    // Solo pronunciar la palabra
-    this.speechService.speakText(number.word, this.language);
+    // Usar el servicio mejorado para pronunciar la palabra del número
+    this.enhancedSpeechService.speakText(
+      number.word, 
+      this.language,
+      { quality: 'high', rate: 0.8, pitch: 1.0 }
+    ).catch(error => {
+      console.error('Error pronunciando número:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakText(number.word, this.language);
+    });
   }
 
   onBackButtonPress() {

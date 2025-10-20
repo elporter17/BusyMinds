@@ -3,6 +3,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, LetterData, WordData, ImageStyle, Level } from '../../services/image-style.service';
 import { SpeechService } from '../../services/speech';
+import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -39,6 +40,7 @@ export class AbcPage implements OnInit, OnDestroy {
     public languageService: LanguageService,
     private imageStyleService: ImageStyleService,
     private speechService: SpeechService,
+    private enhancedSpeechService: EnhancedSpeechService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -157,13 +159,31 @@ export class AbcPage implements OnInit, OnDestroy {
   speakLetterOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    this.speechService.speakLetter(this.selectedLetter.letter, this.language);
+    // Usar el servicio mejorado con configuración optimizada para letras
+    this.enhancedSpeechService.speakLetter(
+      this.selectedLetter.letter, 
+      this.language,
+      { quality: 'high', rate: 0.6, pitch: 1.2 }
+    ).catch(error => {
+      console.error('Error pronunciando letra:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakLetter(this.selectedLetter!.letter, this.language);
+    });
   }
 
   speakWordOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    this.speechService.speakText(this.selectedLetter.word, this.language);
+    // Usar el servicio mejorado con configuración optimizada para palabras
+    this.enhancedSpeechService.speakText(
+      this.selectedLetter.word, 
+      this.language,
+      { quality: 'high', rate: 0.8, pitch: 1.0 }
+    ).catch(error => {
+      console.error('Error pronunciando palabra:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakText(this.selectedLetter!.word, this.language);
+    });
   }
 
   private triggerHaptics() {
@@ -171,8 +191,17 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   private speakLetter(letter: LetterItem) {
-    // Usar el servicio de speech para pronunciar letra y palabra
-    this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
+    // Usar el servicio mejorado para pronunciar letra y palabra con pausa optimizada
+    this.enhancedSpeechService.speakLetterAndWord(
+      letter.letter, 
+      letter.word, 
+      this.language, 
+      600 // Pausa de 600ms entre letra y palabra
+    ).catch(error => {
+      console.error('Error en secuencia letra-palabra:', error);
+      // Fallback al servicio anterior
+      this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
+    });
   }
 
   onBackButtonPress() {
