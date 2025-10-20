@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
-import { LanguageService } from '../../services/language.service';
+import { ProfessionalSpeechService } from '../services/professional-speech.service';
+import { LanguageService } from '../services/language.service';
 
 @Component({
   selector: 'app-voice-test',
@@ -231,7 +231,7 @@ export class VoiceTestComponent {
   };
 
   constructor(
-    private enhancedSpeechService: EnhancedSpeechService,
+    private professionalSpeechService: ProfessionalSpeechService,
     private languageService: LanguageService
   ) {
     this.language = this.languageService.getCurrentLanguage();
@@ -239,22 +239,27 @@ export class VoiceTestComponent {
   }
 
   private updateSystemInfo() {
-    this.isSupported = this.enhancedSpeechService.isSupported();
-    this.voiceInfo = this.enhancedSpeechService.getVoiceInfo();
-    this.voiceCount = this.voiceInfo.length;
+    const systemInfo = this.professionalSpeechService.getSystemInfo();
+    this.isSupported = systemInfo.isSupported;
+    this.voiceCount = systemInfo.totalVoices;
     
-    // Encontrar la mejor voz para el idioma actual
-    const spanishVoices = this.voiceInfo.filter(v => v.isSpanish);
-    const englishVoices = this.voiceInfo.filter(v => v.isEnglish);
+    // Obtener información de voces directamente
+    const allVoices = speechSynthesis.getVoices();
+    this.voiceInfo = allVoices.map(voice => ({
+      name: voice.name,
+      lang: voice.lang,
+      localService: voice.localService,
+      quality: voice.localService ? 'high' : 'medium',
+      default: voice.default,
+      isSpanish: voice.lang.startsWith('es'),
+      isEnglish: voice.lang.startsWith('en')
+    }));
     
-    if (this.language === 'es' && spanishVoices.length > 0) {
-      const bestSpanish = spanishVoices.find(v => v.localService && v.quality === 'high') || spanishVoices[0];
-      this.bestVoiceName = bestSpanish.name;
-    } else if (this.language === 'en' && englishVoices.length > 0) {
-      const bestEnglish = englishVoices.find(v => v.localService && v.quality === 'high') || englishVoices[0];
-      this.bestVoiceName = bestEnglish.name;
+    // Obtener mejor voz del sistema
+    if (this.language === 'es') {
+      this.bestVoiceName = systemInfo.bestSpanishVoice;
     } else {
-      this.bestVoiceName = 'No disponible';
+      this.bestVoiceName = systemInfo.bestEnglishVoice;
     }
   }
 
@@ -270,11 +275,7 @@ export class VoiceTestComponent {
     this.isPlaying = true;
     try {
       console.log(`🧪 Probando letra: ${letter} en ${this.language}`);
-      await this.enhancedSpeechService.speakLetter(letter, this.language, {
-        quality: 'high',
-        rate: 0.6,
-        pitch: 1.2
-      });
+      await this.professionalSpeechService.speakLetter(letter, this.language);
     } catch (error) {
       console.error('Error en prueba de letra:', error);
     } finally {
@@ -288,11 +289,7 @@ export class VoiceTestComponent {
     this.isPlaying = true;
     try {
       console.log(`🧪 Probando palabra: ${word} en ${this.language}`);
-      await this.enhancedSpeechService.speakText(word, this.language, {
-        quality: 'high',
-        rate: 0.8,
-        pitch: 1.0
-      });
+      await this.professionalSpeechService.speakWord(word, this.language);
     } catch (error) {
       console.error('Error en prueba de palabra:', error);
     } finally {
@@ -306,7 +303,12 @@ export class VoiceTestComponent {
     this.isPlaying = true;
     try {
       console.log(`🧪 Probando secuencia: ${letter} - ${word} en ${this.language}`);
-      await this.enhancedSpeechService.speakLetterAndWord(letter, word, this.language, 600);
+      // Hablar la letra
+      await this.professionalSpeechService.speakLetter(letter, this.language);
+      // Pausa
+      await new Promise(resolve => setTimeout(resolve, 600));
+      // Hablar la palabra
+      await this.professionalSpeechService.speakWord(word, this.language);
     } catch (error) {
       console.error('Error en prueba de secuencia:', error);
     } finally {
@@ -320,7 +322,7 @@ export class VoiceTestComponent {
     this.isPlaying = true;
     try {
       console.log(`🧪 Probando texto personalizado: "${this.customText}" en ${this.language}`);
-      await this.enhancedSpeechService.speakText(this.customText, this.language);
+      await this.professionalSpeechService.speakWord(this.customText, this.language);
     } catch (error) {
       console.error('Error en texto personalizado:', error);
     } finally {
@@ -336,11 +338,7 @@ export class VoiceTestComponent {
       console.log(`🧪 Probando todo el alfabeto en ${this.language}`);
       
       for (const letter of this.alphabet) {
-        await this.enhancedSpeechService.speakLetter(letter, this.language, {
-          quality: 'high',
-          rate: 0.7,
-          pitch: 1.1
-        });
+        await this.professionalSpeechService.speakLetter(letter, this.language);
         
         // Pausa entre letras
         await new Promise(resolve => setTimeout(resolve, 400));
@@ -356,7 +354,7 @@ export class VoiceTestComponent {
   }
 
   stopSpeech() {
-    this.enhancedSpeechService.stop();
+    this.professionalSpeechService.stop();
     this.isPlaying = false;
     console.log('🛑 Reproducción detenida por el usuario');
   }

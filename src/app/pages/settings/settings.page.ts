@@ -4,6 +4,7 @@ import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, ImageStyle, Level } from '../../services/image-style.service';
 import { NumbersDataService } from '../../services/numbers-data.service';
 import { ImageCacheService } from '../../services/image-cache.service';
+import { ProfessionalSpeechService } from '../../services/professional-speech.service';
 import { ToastController, LoadingController, AlertController } from '@ionic/angular';
 
 @Component({
@@ -136,6 +137,7 @@ export class SettingsPage implements OnInit {
     private imageStyleService: ImageStyleService,
     private numbersDataService: NumbersDataService,
     private imageCacheService: ImageCacheService,
+    private professionalSpeechService: ProfessionalSpeechService,
     private toastController: ToastController,
     private loadingController: LoadingController,
     private alertController: AlertController
@@ -326,5 +328,137 @@ export class SettingsPage implements OnInit {
 
   viewDiagnostic() {
     this.router.navigate(['/diagnostico-imagenes']);
+  }
+
+  /**
+   * Ejecuta diagnóstico completo del sistema de voz
+   */
+  async runVoiceDiagnostics() {
+    const loading = await this.loadingController.create({
+      message: 'Ejecutando diagnóstico de voz...',
+      duration: 3000
+    });
+    await loading.present();
+
+    try {
+      // Ejecutar diagnóstico profesional
+      await this.professionalSpeechService.runDiagnostics();
+      
+      // Mostrar información del sistema
+      const systemInfo = this.professionalSpeechService.getSystemInfo();
+      
+      await loading.dismiss();
+      
+      const alert = await this.alertController.create({
+        header: '🔊 Diagnóstico de Voz',
+        message: `
+          <strong>Sistema:</strong> ${systemInfo.isSupported ? '✅ Disponible' : '❌ No disponible'}<br>
+          <strong>Voces totales:</strong> ${systemInfo.totalVoices}<br>
+          <strong>Español:</strong> ${systemInfo.spanishVoices} voces<br>
+          <strong>Inglés:</strong> ${systemInfo.englishVoices} voces<br>
+          <strong>Mejor ES:</strong> ${systemInfo.bestSpanishVoice}<br>
+          <strong>Mejor EN:</strong> ${systemInfo.bestEnglishVoice}<br>
+          <strong>Estado:</strong> ${systemInfo.isInitialized ? '✅ Listo' : '⚠️ Inicializando'}
+        `,
+        buttons: ['OK']
+      });
+      
+      await alert.present();
+      
+    } catch (error) {
+      await loading.dismiss();
+      console.error('Error en diagnóstico de voz:', error);
+      
+      const errorAlert = await this.alertController.create({
+        header: '❌ Error en Diagnóstico',
+        message: 'No se pudo completar el diagnóstico de voz. Consulta la consola para más detalles.',
+        buttons: ['OK']
+      });
+      
+      await errorAlert.present();
+    }
+  }
+
+  /**
+   * Prueba rápida de las letras problemáticas
+   */
+  async testProblematicLetters() {
+    const problematicLetters = ['V', 'B', 'G', 'H', 'Y'];
+    
+    const loading = await this.loadingController.create({
+      message: 'Probando letras problemáticas...',
+      duration: 8000
+    });
+    await loading.present();
+
+    try {
+      for (const letter of problematicLetters) {
+        console.log(`🧪 Probando letra problemática: ${letter}`);
+        await this.professionalSpeechService.speakLetter(letter, this.language);
+        await new Promise(resolve => setTimeout(resolve, 1500)); // Pausa entre letras
+      }
+      
+      await loading.dismiss();
+      
+      const toast = await this.toastController.create({
+        message: '✅ Prueba de letras problemáticas completada. Revisa la consola para detalles.',
+        duration: 3000,
+        color: 'success'
+      });
+      await toast.present();
+      
+    } catch (error) {
+      await loading.dismiss();
+      console.error('Error en prueba de letras:', error);
+      
+      const toast = await this.toastController.create({
+        message: '❌ Error en la prueba de letras',
+        duration: 3000,
+        color: 'danger'
+      });
+      await toast.present();
+    }
+  }
+
+  /**
+   * Obtiene información detallada de las voces
+   */
+  async showVoiceDetails() {
+    const systemInfo = this.professionalSpeechService.getSystemInfo();
+    
+    const alert = await this.alertController.create({
+      header: '📊 Detalles del Sistema TTS',
+      message: `
+        <div style="text-align: left;">
+          <p><strong>🔊 Soporte TTS:</strong> ${systemInfo.isSupported ? '✅ Sí' : '❌ No'}</p>
+          <p><strong>📱 Inicializado:</strong> ${systemInfo.isInitialized ? '✅ Sí' : '⚠️ No'}</p>
+          <p><strong>🎵 Total de voces:</strong> ${systemInfo.totalVoices}</p>
+          <p><strong>🇪🇸 Voces español:</strong> ${systemInfo.spanishVoices}</p>
+          <p><strong>🇺🇸 Voces inglés:</strong> ${systemInfo.englishVoices}</p>
+          <p><strong>🏆 Mejor español:</strong><br><small>${systemInfo.bestSpanishVoice}</small></p>
+          <p><strong>🏆 Mejor inglés:</strong><br><small>${systemInfo.bestEnglishVoice}</small></p>
+        </div>
+      `,
+      buttons: [
+        {
+          text: '🧪 Ejecutar Diagnóstico',
+          handler: () => {
+            this.runVoiceDiagnostics();
+          }
+        },
+        {
+          text: '🔤 Probar Letras',
+          handler: () => {
+            this.testProblematicLetters();
+          }
+        },
+        {
+          text: 'Cerrar',
+          role: 'cancel'
+        }
+      ]
+    });
+    
+    await alert.present();
   }
 }

@@ -4,6 +4,7 @@ import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, LetterData, WordData, ImageStyle, Level } from '../../services/image-style.service';
 import { SpeechService } from '../../services/speech';
 import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
+import { ProfessionalSpeechService } from '../../services/professional-speech.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -41,6 +42,7 @@ export class AbcPage implements OnInit, OnDestroy {
     private imageStyleService: ImageStyleService,
     private speechService: SpeechService,
     private enhancedSpeechService: EnhancedSpeechService,
+    private professionalSpeechService: ProfessionalSpeechService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -159,30 +161,40 @@ export class AbcPage implements OnInit, OnDestroy {
   speakLetterOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    // Usar el servicio mejorado con configuración optimizada para letras
-    this.enhancedSpeechService.speakLetter(
+    
+    // Usar el servicio profesional con máxima calidad
+    this.professionalSpeechService.speakLetter(
       this.selectedLetter.letter, 
-      this.language,
-      { quality: 'high', rate: 0.6, pitch: 1.2 }
-    ).catch(error => {
-      console.error('Error pronunciando letra:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakLetter(this.selectedLetter!.letter, this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional, usando fallback:', error);
+      // Triple fallback: Enhanced → Basic → Nativo
+      try {
+        await this.enhancedSpeechService.speakLetter(this.selectedLetter!.letter, this.language);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakLetter(this.selectedLetter!.letter, this.language);
+      }
     });
   }
 
   speakWordOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    // Usar el servicio mejorado con configuración optimizada para palabras
-    this.enhancedSpeechService.speakText(
+    
+    // Usar el servicio profesional para palabras
+    this.professionalSpeechService.speakWord(
       this.selectedLetter.word, 
-      this.language,
-      { quality: 'high', rate: 0.8, pitch: 1.0 }
-    ).catch(error => {
-      console.error('Error pronunciando palabra:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakText(this.selectedLetter!.word, this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional, usando fallback:', error);
+      // Triple fallback: Enhanced → Basic → Nativo
+      try {
+        await this.enhancedSpeechService.speakText(this.selectedLetter!.word, this.language);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakText(this.selectedLetter!.word, this.language);
+      }
     });
   }
 
@@ -191,16 +203,20 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   private speakLetter(letter: LetterItem) {
-    // Usar el servicio mejorado para pronunciar letra y palabra con pausa optimizada
-    this.enhancedSpeechService.speakLetterAndWord(
+    // Usar el servicio profesional para la secuencia completa letra-palabra
+    this.professionalSpeechService.speakLetterAndWord(
       letter.letter, 
       letter.word, 
-      this.language, 
-      600 // Pausa de 600ms entre letra y palabra
-    ).catch(error => {
-      console.error('Error en secuencia letra-palabra:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional en secuencia, usando fallback:', error);
+      // Triple fallback con servicios anteriores
+      try {
+        await this.enhancedSpeechService.speakLetterAndWord(letter.letter, letter.word, this.language, 600);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
+      }
     });
   }
 

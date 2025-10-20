@@ -4,6 +4,7 @@ import { LanguageService } from '../../services/language.service';
 import { NumbersDataService, NumberData, Level } from '../../services/numbers-data.service';
 import { SpeechService } from '../../services/speech';
 import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
+import { ProfessionalSpeechService } from '../../services/professional-speech.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -62,6 +63,7 @@ export class NumbersPage implements OnInit, OnDestroy {
     private numbersDataService: NumbersDataService,
     private speechService: SpeechService,
     private enhancedSpeechService: EnhancedSpeechService,
+    private professionalSpeechService: ProfessionalSpeechService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -140,30 +142,40 @@ export class NumbersPage implements OnInit, OnDestroy {
   speakNumberOnly() {
     if (!this.selectedNumber) return;
     this.triggerHaptics();
-    // Usar el servicio mejorado para números
-    this.enhancedSpeechService.speakText(
+    
+    // Usar el servicio profesional para números
+    this.professionalSpeechService.speakNumber(
       this.selectedNumber.number.toString(), 
-      this.language,
-      { quality: 'high', rate: 0.7, pitch: 1.1 }
-    ).catch(error => {
-      console.error('Error pronunciando número:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakText(this.selectedNumber!.number.toString(), this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional para número, usando fallback:', error);
+      // Triple fallback
+      try {
+        await this.enhancedSpeechService.speakText(this.selectedNumber!.number.toString(), this.language);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakText(this.selectedNumber!.number.toString(), this.language);
+      }
     });
   }
 
   speakWordOnly() {
     if (!this.selectedNumber) return;
     this.triggerHaptics();
-    // Usar el servicio mejorado para palabras de números
-    this.enhancedSpeechService.speakText(
+    
+    // Usar el servicio profesional para palabras de números
+    this.professionalSpeechService.speakWord(
       this.selectedNumber.word, 
-      this.language,
-      { quality: 'high', rate: 0.8, pitch: 1.0 }
-    ).catch(error => {
-      console.error('Error pronunciando palabra:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakText(this.selectedNumber!.word, this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional para palabra, usando fallback:', error);
+      // Triple fallback
+      try {
+        await this.enhancedSpeechService.speakText(this.selectedNumber!.word, this.language);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakText(this.selectedNumber!.word, this.language);
+      }
     });
   }
 
@@ -177,15 +189,19 @@ export class NumbersPage implements OnInit, OnDestroy {
   }
 
   private speakNumber(number: NumberItem) {
-    // Usar el servicio mejorado para pronunciar la palabra del número
-    this.enhancedSpeechService.speakText(
+    // Usar el servicio profesional para pronunciar la palabra del número
+    this.professionalSpeechService.speakWord(
       number.word, 
-      this.language,
-      { quality: 'high', rate: 0.8, pitch: 1.0 }
-    ).catch(error => {
-      console.error('Error pronunciando número:', error);
-      // Fallback al servicio anterior
-      this.speechService.speakText(number.word, this.language);
+      this.language
+    ).catch(async (error) => {
+      console.error('Error con servicio profesional, usando fallback:', error);
+      // Triple fallback
+      try {
+        await this.enhancedSpeechService.speakText(number.word, this.language);
+      } catch (enhancedError) {
+        console.error('Error con servicio enhanced, usando básico:', enhancedError);
+        this.speechService.speakText(number.word, this.language);
+      }
     });
   }
 

@@ -19,7 +19,7 @@ interface Translations {
 })
 export class HomePage {
   
-  showInfo = false; // Para el collapsible de información
+  showInfo = true; // Para el collapsible de información - VISIBLE por defecto para AdSense
 
   private translations: Translations = {
     title: { es: 'Mi App Educativa', en: 'My Educational App' },
@@ -27,7 +27,7 @@ export class HomePage {
     subtitle: { es: '¿Qué quieres aprender hoy?', en: 'What do you want to learn today?' },
     
     // Collapsible Info
-    moreInfo: { es: 'Ver más información', en: 'See more information' },
+    moreInfo: { es: 'Información Educativa', en: 'Educational Information' },
     
     // About Section
     aboutTitle: { es: 'Acerca de Busy Minds', en: 'About Busy Minds' },

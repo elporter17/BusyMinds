@@ -193,6 +193,43 @@
       </div>
     </div>
 
+    <!-- Sistema de Voz -->
+    <div class="section">
+      <h2 class="section-title">🔊 {{ language === 'es' ? 'Sistema de Voz' : 'Voice System' }}</h2>
+      <p class="section-description">
+        {{ language === 'es' ? 'Herramientas para diagnóstico y prueba del sistema de pronunciación' : 'Tools for diagnosis and testing of the pronunciation system' }}
+      </p>
+      
+      <div class="voice-system-container">
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="primary"
+          (click)="showVoiceDetails()">
+          <ion-icon slot="start" name="information-circle"></ion-icon>
+          {{ language === 'es' ? 'Información del Sistema' : 'System Information' }}
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="secondary"
+          (click)="runVoiceDiagnostics()">
+          <ion-icon slot="start" name="search"></ion-icon>
+          {{ language === 'es' ? 'Ejecutar Diagnóstico' : 'Run Diagnostics' }}
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="tertiary"
+          (click)="testProblematicLetters()">
+          <ion-icon slot="start" name="volume-high"></ion-icon>
+          {{ language === 'es' ? 'Probar Letras V, B, G, H, Y' : 'Test Letters V, B, G, H, Y' }}
+        </ion-button>
+      </div>
+    </div>
+
     <!-- Información Legal -->
     <div class="section">
       <h2 class="section-title">{{ language === 'es' ? 'Información Legal' : 'Legal Information' }}</h2>
