@@ -2,9 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../../services/language.service';
 import { NumbersDataService, NumberData, Level } from '../../services/numbers-data.service';
-import { SpeechService } from '../../services/speech';
-import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
-import { ProfessionalSpeechService } from '../../services/professional-speech.service';
+import { VoiceService } from '../../services/voice.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -61,9 +59,7 @@ export class NumbersPage implements OnInit, OnDestroy {
   constructor(
     public languageService: LanguageService,
     private numbersDataService: NumbersDataService,
-    private speechService: SpeechService,
-    private enhancedSpeechService: EnhancedSpeechService,
-    private professionalSpeechService: ProfessionalSpeechService,
+    private voice: VoiceService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -100,6 +96,7 @@ export class NumbersPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.voice.stop();
     if (this.languageSubscription) {
       this.languageSubscription.unsubscribe();
     }
@@ -142,41 +139,11 @@ export class NumbersPage implements OnInit, OnDestroy {
   speakNumberOnly() {
     if (!this.selectedNumber) return;
     this.triggerHaptics();
-    
-    // Usar el servicio profesional para números
-    this.professionalSpeechService.speakNumber(
-      this.selectedNumber.number.toString(), 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional para número, usando fallback:', error);
-      // Triple fallback
-      try {
-        await this.enhancedSpeechService.speakText(this.selectedNumber!.number.toString(), this.language);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakText(this.selectedNumber!.number.toString(), this.language);
-      }
-    });
+    this.voice.speakNumber(this.selectedNumber.number, this.selectedNumber.word, this.language);
   }
 
   speakWordOnly() {
-    if (!this.selectedNumber) return;
-    this.triggerHaptics();
-    
-    // Usar el servicio profesional para palabras de números
-    this.professionalSpeechService.speakWord(
-      this.selectedNumber.word, 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional para palabra, usando fallback:', error);
-      // Triple fallback
-      try {
-        await this.enhancedSpeechService.speakText(this.selectedNumber!.word, this.language);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakText(this.selectedNumber!.word, this.language);
-      }
-    });
+    this.speakNumberOnly();
   }
 
   private triggerHaptics() {
@@ -189,20 +156,7 @@ export class NumbersPage implements OnInit, OnDestroy {
   }
 
   private speakNumber(number: NumberItem) {
-    // Usar el servicio profesional para pronunciar la palabra del número
-    this.professionalSpeechService.speakWord(
-      number.word, 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional, usando fallback:', error);
-      // Triple fallback
-      try {
-        await this.enhancedSpeechService.speakText(number.word, this.language);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakText(number.word, this.language);
-      }
-    });
+    this.voice.speakNumber(number.number, number.word, this.language);
   }
 
   onBackButtonPress() {

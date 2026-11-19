@@ -68,3 +68,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Firma de Android (nunca subir)
+*.jks
+*.keystore
+android/keystore.properties

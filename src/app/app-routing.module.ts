@@ -36,13 +36,6 @@ const routes: Routes = [
     loadChildren: () => import('./pages/settings/settings.module').then( m => m.SettingsPageModule)
   },
   {
-    path: 'image-test',
-    loadChildren: () => import('./pages/image-test/image-test.module').then( m => m.ImageTestPageModule)
-  },
-  {
-    path: 'diagnostico-imagenes',
-    loadChildren: () => import('./pages/diagnostico-imagenes/diagnostico-imagenes.module').then( m => m.DiagnosticoImagenesPageModule)
-  },  {
     path: 'privacy-policy',
     loadChildren: () => import('./pages/privacy-policy/privacy-policy.module').then( m => m.PrivacyPolicyPageModule)
   },

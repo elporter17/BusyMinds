@@ -3,8 +3,7 @@ import { Router } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, ImageStyle, Level } from '../../services/image-style.service';
 import { NumbersDataService } from '../../services/numbers-data.service';
-import { ImageCacheService } from '../../services/image-cache.service';
-import { ProfessionalSpeechService } from '../../services/professional-speech.service';
+import { VoiceService } from '../../services/voice.service';
 import { ToastController, LoadingController, AlertController } from '@ionic/angular';
 
 @Component({
@@ -18,10 +17,6 @@ export class SettingsPage implements OnInit {
   currentLevel: Level = 1;
   language: 'es' | 'en' = 'es';
   kioskMode: boolean = false;
-  downloadProgress: number = 0;
-  isDownloading: boolean = false;
-  downloadedCount: number = 0;
-  totalCount: number = 78;
   appVersion: string = '1.0.0';
 
   translations = {
@@ -136,8 +131,7 @@ export class SettingsPage implements OnInit {
     private languageService: LanguageService,
     private imageStyleService: ImageStyleService,
     private numbersDataService: NumbersDataService,
-    private imageCacheService: ImageCacheService,
-    private professionalSpeechService: ProfessionalSpeechService,
+    private voice: VoiceService,
     private toastController: ToastController,
     private loadingController: LoadingController,
     private alertController: AlertController
@@ -154,12 +148,6 @@ export class SettingsPage implements OnInit {
       
       // Sincronizar con NumbersDataService
       this.numbersDataService.setLanguage(lang);
-      
-      // Sincronizar con ImageCacheService
-      this.imageCacheService.setLanguage(lang);
-      
-      // Actualizar conteo de imágenes descargadas para el nuevo idioma
-      this.updateDownloadedCount();
     });
 
     // Suscribirse a los cambios de estilo
@@ -172,27 +160,9 @@ export class SettingsPage implements OnInit {
       this.currentLevel = level;
     });
 
-    // Suscribirse al progreso de descarga
-    this.imageCacheService.downloadProgress$.subscribe(progress => {
-      this.downloadProgress = progress;
-    });
-
-    // Actualizar conteo de imágenes descargadas
-    this.updateDownloadedCount();
-
     // Cargar modo kiosko
     const savedKioskMode = localStorage.getItem('kioskMode');
     this.kioskMode = savedKioskMode === 'true';
-  }
-
-  updateDownloadedCount() {
-    this.downloadedCount = this.imageCacheService.getDownloadedImagesCount();
-    this.totalCount = this.imageCacheService.getTotalImagesCount();
-    
-    const esCount = this.imageCacheService.getDownloadedImagesCountByLanguage('es');
-    const enCount = this.imageCacheService.getDownloadedImagesCountByLanguage('en');
-    
-    console.log(`📊 Imágenes descargadas: Total=${this.downloadedCount}/${this.totalCount}, ES=${esCount}/78, EN=${enCount}/78`);
   }
 
   getText(key: string): string {
@@ -214,251 +184,11 @@ export class SettingsPage implements OnInit {
     window.dispatchEvent(new CustomEvent('kioskModeChanged', { detail: this.kioskMode }));
   }
 
-  async downloadImages() {
-    if (this.isDownloading) return;
-
-    const loading = await this.loadingController.create({
-      message: this.language === 'es' 
-        ? 'Buscando y descargando imágenes en ESPAÑOL e INGLÉS...' 
-        : 'Searching and downloading images in SPANISH and ENGLISH...',
-      spinner: 'crescent',
-      backdropDismiss: false
-    });
-
-    await loading.present();
-    this.isDownloading = true;
-
-    try {
-      console.log('🚀 Iniciando descarga automática desde Pixabay en AMBOS idiomas...');
-      console.log(`🌐 Idioma de interfaz actual: ${this.language}`);
-      
-      // Obtener ambas bases de datos (español e inglés)
-      const currentLang = this.language;
-      
-      // Base de datos en español
-      this.imageStyleService.setLanguage('es');
-      const letterDatabaseES = this.imageStyleService.getLetterDatabase();
-      console.log(`📚 Base de datos ESPAÑOL cargada: ${letterDatabaseES.length} letras`);
-      
-      // Base de datos en inglés
-      this.imageStyleService.setLanguage('en');
-      const letterDatabaseEN = this.imageStyleService.getLetterDatabase();
-      console.log(`📚 Base de datos INGLÉS cargada: ${letterDatabaseEN.length} letras`);
-      
-      // Restaurar idioma de interfaz
-      this.imageStyleService.setLanguage(currentLang);
-      
-      // Descargar imágenes en AMBOS idiomas
-      await this.imageCacheService.searchAndDownloadAllImages(letterDatabaseES, letterDatabaseEN);
-      
-      await loading.dismiss();
-      this.updateDownloadedCount();
-      
-      const esCount = this.imageCacheService.getDownloadedImagesCountByLanguage('es');
-      const enCount = this.imageCacheService.getDownloadedImagesCountByLanguage('en');
-      
-      const toast = await this.toastController.create({
-        message: this.getText('downloadComplete') + `\n🇪🇸 Español: ${esCount}/78\n🇺🇸 English: ${enCount}/78\n📊 Total: ${this.downloadedCount}/156`,
-        duration: 5000,
-        position: 'bottom',
-        color: 'success'
-      });
-      toast.present();
-    } catch (error) {
-      console.error('❌ Error en descarga:', error);
-      await loading.dismiss();
-      
-      const toast = await this.toastController.create({
-        message: this.getText('downloadError') + ': ' + (error as any).message,
-        duration: 3000,
-        position: 'bottom',
-        color: 'danger'
-      });
-      toast.present();
-    } finally {
-      this.isDownloading = false;
-    }
-  }
-
-  async clearCache() {
-    const alert = await this.alertController.create({
-      header: this.getText('confirmClear'),
-      message: this.language === 'es' 
-        ? 'Esto eliminará todas las imágenes descargadas. Las URLs de Pixabay se mantendrán para futuras descargas más rápidas.'
-        : 'This will delete all downloaded images. Pixabay URLs will be kept for faster future downloads.',
-      buttons: [
-        {
-          text: this.getText('cancel'),
-          role: 'cancel'
-        },
-        {
-          text: this.getText('confirm'),
-          handler: async () => {
-            const loading = await this.loadingController.create({
-              message: this.language === 'es' ? 'Limpiando caché...' : 'Clearing cache...',
-              spinner: 'crescent'
-            });
-            
-            await loading.present();
-            
-            try {
-              await this.imageCacheService.clearCache();
-              this.updateDownloadedCount();
-              
-              await loading.dismiss();
-              
-              const toast = await this.toastController.create({
-                message: this.getText('cacheCleared'),
-                duration: 2000,
-                position: 'bottom',
-                color: 'success'
-              });
-              toast.present();
-            } catch (error) {
-              await loading.dismiss();
-              console.error('Error limpiando caché:', error);
-            }
-          }
-        }
-      ]
-    });
-
-    await alert.present();
-  }
-
-  viewDiagnostic() {
-    this.router.navigate(['/diagnostico-imagenes']);
-  }
-
   /**
-   * Ejecuta diagnóstico completo del sistema de voz
+   * Reproduce un ejemplo de la voz: «A… Avión» o «A… Airplane»
    */
-  async runVoiceDiagnostics() {
-    const loading = await this.loadingController.create({
-      message: 'Ejecutando diagnóstico de voz...',
-      duration: 3000
-    });
-    await loading.present();
-
-    try {
-      // Ejecutar diagnóstico profesional
-      await this.professionalSpeechService.runDiagnostics();
-      
-      // Mostrar información del sistema
-      const systemInfo = this.professionalSpeechService.getSystemInfo();
-      
-      await loading.dismiss();
-      
-      const alert = await this.alertController.create({
-        header: '🔊 Diagnóstico de Voz',
-        message: `
-          <strong>Sistema:</strong> ${systemInfo.isSupported ? '✅ Disponible' : '❌ No disponible'}<br>
-          <strong>Voces totales:</strong> ${systemInfo.totalVoices}<br>
-          <strong>Español:</strong> ${systemInfo.spanishVoices} voces<br>
-          <strong>Inglés:</strong> ${systemInfo.englishVoices} voces<br>
-          <strong>Mejor ES:</strong> ${systemInfo.bestSpanishVoice}<br>
-          <strong>Mejor EN:</strong> ${systemInfo.bestEnglishVoice}<br>
-          <strong>Estado:</strong> ${systemInfo.isInitialized ? '✅ Listo' : '⚠️ Inicializando'}
-        `,
-        buttons: ['OK']
-      });
-      
-      await alert.present();
-      
-    } catch (error) {
-      await loading.dismiss();
-      console.error('Error en diagnóstico de voz:', error);
-      
-      const errorAlert = await this.alertController.create({
-        header: '❌ Error en Diagnóstico',
-        message: 'No se pudo completar el diagnóstico de voz. Consulta la consola para más detalles.',
-        buttons: ['OK']
-      });
-      
-      await errorAlert.present();
-    }
-  }
-
-  /**
-   * Prueba rápida de las letras problemáticas
-   */
-  async testProblematicLetters() {
-    const problematicLetters = ['V', 'B', 'G', 'H', 'Y'];
-    
-    const loading = await this.loadingController.create({
-      message: 'Probando letras problemáticas...',
-      duration: 8000
-    });
-    await loading.present();
-
-    try {
-      for (const letter of problematicLetters) {
-        console.log(`🧪 Probando letra problemática: ${letter}`);
-        await this.professionalSpeechService.speakLetter(letter, this.language);
-        await new Promise(resolve => setTimeout(resolve, 1500)); // Pausa entre letras
-      }
-      
-      await loading.dismiss();
-      
-      const toast = await this.toastController.create({
-        message: '✅ Prueba de letras problemáticas completada. Revisa la consola para detalles.',
-        duration: 3000,
-        color: 'success'
-      });
-      await toast.present();
-      
-    } catch (error) {
-      await loading.dismiss();
-      console.error('Error en prueba de letras:', error);
-      
-      const toast = await this.toastController.create({
-        message: '❌ Error en la prueba de letras',
-        duration: 3000,
-        color: 'danger'
-      });
-      await toast.present();
-    }
-  }
-
-  /**
-   * Obtiene información detallada de las voces
-   */
-  async showVoiceDetails() {
-    const systemInfo = this.professionalSpeechService.getSystemInfo();
-    
-    const alert = await this.alertController.create({
-      header: '📊 Detalles del Sistema TTS',
-      message: `
-        <div style="text-align: left;">
-          <p><strong>🔊 Soporte TTS:</strong> ${systemInfo.isSupported ? '✅ Sí' : '❌ No'}</p>
-          <p><strong>📱 Inicializado:</strong> ${systemInfo.isInitialized ? '✅ Sí' : '⚠️ No'}</p>
-          <p><strong>🎵 Total de voces:</strong> ${systemInfo.totalVoices}</p>
-          <p><strong>🇪🇸 Voces español:</strong> ${systemInfo.spanishVoices}</p>
-          <p><strong>🇺🇸 Voces inglés:</strong> ${systemInfo.englishVoices}</p>
-          <p><strong>🏆 Mejor español:</strong><br><small>${systemInfo.bestSpanishVoice}</small></p>
-          <p><strong>🏆 Mejor inglés:</strong><br><small>${systemInfo.bestEnglishVoice}</small></p>
-        </div>
-      `,
-      buttons: [
-        {
-          text: '🧪 Ejecutar Diagnóstico',
-          handler: () => {
-            this.runVoiceDiagnostics();
-          }
-        },
-        {
-          text: '🔤 Probar Letras',
-          handler: () => {
-            this.testProblematicLetters();
-          }
-        },
-        {
-          text: 'Cerrar',
-          role: 'cancel'
-        }
-      ]
-    });
-    
-    await alert.present();
+  testVoice() {
+    const word = this.imageStyleService.getWordForLetter('A');
+    this.voice.speakLetterAndWord('A', word, this.language);
   }
 }

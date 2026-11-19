@@ -7,12 +7,10 @@ import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
-import { MonetagBannerComponent } from './components/monetag-banner/monetag-banner.component';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    MonetagBannerComponent
+    AppComponent
   ],
   imports: [
     BrowserModule, 

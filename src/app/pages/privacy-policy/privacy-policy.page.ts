@@ -9,6 +9,8 @@ import { LanguageService } from '../../services/language.service';
 })
 export class PrivacyPolicyPage implements OnInit {
   language: 'es' | 'en' = 'es';
+  /** Correo de contacto público (también va en la ficha de Google Play) */
+  readonly contactEmail = 'elporter17@gmail.com';
 
   translations = {
     title: {

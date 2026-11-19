@@ -2,9 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../../services/language.service';
 import { ImageStyleService, LetterData, WordData, ImageStyle, Level } from '../../services/image-style.service';
-import { SpeechService } from '../../services/speech';
-import { EnhancedSpeechService } from '../../services/enhanced-speech.service';
-import { ProfessionalSpeechService } from '../../services/professional-speech.service';
+import { VoiceService } from '../../services/voice.service';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
 import { ToastController } from '@ionic/angular';
@@ -40,9 +38,7 @@ export class AbcPage implements OnInit, OnDestroy {
   constructor(
     public languageService: LanguageService,
     private imageStyleService: ImageStyleService,
-    private speechService: SpeechService,
-    private enhancedSpeechService: EnhancedSpeechService,
-    private professionalSpeechService: ProfessionalSpeechService,
+    private voice: VoiceService,
     private location: Location,
     private toastController: ToastController
   ) { }
@@ -89,6 +85,7 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.voice.stop();
     if (this.languageSubscription) {
       this.languageSubscription.unsubscribe();
     }
@@ -161,41 +158,13 @@ export class AbcPage implements OnInit, OnDestroy {
   speakLetterOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    
-    // Usar el servicio profesional con máxima calidad
-    this.professionalSpeechService.speakLetter(
-      this.selectedLetter.letter, 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional, usando fallback:', error);
-      // Triple fallback: Enhanced → Basic → Nativo
-      try {
-        await this.enhancedSpeechService.speakLetter(this.selectedLetter!.letter, this.language);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakLetter(this.selectedLetter!.letter, this.language);
-      }
-    });
+    this.voice.speakLetter(this.selectedLetter.letter, this.language);
   }
 
   speakWordOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();
-    
-    // Usar el servicio profesional para palabras
-    this.professionalSpeechService.speakWord(
-      this.selectedLetter.word, 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional, usando fallback:', error);
-      // Triple fallback: Enhanced → Basic → Nativo
-      try {
-        await this.enhancedSpeechService.speakText(this.selectedLetter!.word, this.language);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakText(this.selectedLetter!.word, this.language);
-      }
-    });
+    this.voice.speakWord(this.selectedLetter.word, this.language);
   }
 
   private triggerHaptics() {
@@ -203,21 +172,7 @@ export class AbcPage implements OnInit, OnDestroy {
   }
 
   private speakLetter(letter: LetterItem) {
-    // Usar el servicio profesional para la secuencia completa letra-palabra
-    this.professionalSpeechService.speakLetterAndWord(
-      letter.letter, 
-      letter.word, 
-      this.language
-    ).catch(async (error) => {
-      console.error('Error con servicio profesional en secuencia, usando fallback:', error);
-      // Triple fallback con servicios anteriores
-      try {
-        await this.enhancedSpeechService.speakLetterAndWord(letter.letter, letter.word, this.language, 600);
-      } catch (enhancedError) {
-        console.error('Error con servicio enhanced, usando básico:', enhancedError);
-        this.speechService.speakLetterAndWord(letter.letter, letter.word, this.language);
-      }
-    });
+    this.voice.speakLetterAndWord(letter.letter, letter.word, this.language);
   }
 
   onBackButtonPress() {
@@ -270,7 +225,7 @@ export class AbcPage implements OnInit, OnDestroy {
 
   isImageUrl(image: string): boolean {
     // Verificar si es una URL (http/https) o data URL (base64)
-    return image.startsWith('http') || image.startsWith('data:');
+    return image.startsWith('http') || image.startsWith('data:') || image.startsWith('assets/');
   }
 
   onImageError(event: any) {

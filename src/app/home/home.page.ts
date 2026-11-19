@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { LanguageService } from '../services/language.service';
+import { environment } from '../../environments/environment';
 
 interface Translations {
   [key: string]: {
@@ -22,7 +23,7 @@ export class HomePage {
   showInfo = true; // Para el collapsible de información - VISIBLE por defecto para AdSense
 
   private translations: Translations = {
-    title: { es: 'Mi App Educativa', en: 'My Educational App' },
+    title: { es: 'Busy Minds', en: 'Busy Minds' },
     greeting: { es: '¡Hola! 👋', en: 'Hello! 👋' },
     subtitle: { es: '¿Qué quieres aprender hoy?', en: 'What do you want to learn today?' },
     
@@ -105,6 +106,8 @@ export class HomePage {
     toast.present();
   }
 
+  readonly storeBuild = environment.storeBuild;
+
   toggleInfo() {
     this.triggerHaptics();
     this.showInfo = !this.showInfo;
@@ -118,7 +121,7 @@ export class HomePage {
   openDonation() {
     this.triggerHaptics();
     // Open PayPal donation page
-    window.open('https://www.paypal.com/paypalme/edav17', '_blank');
+    if (environment.donationUrl) window.open(environment.donationUrl, '_blank');
   }
 
   private triggerHaptics() {

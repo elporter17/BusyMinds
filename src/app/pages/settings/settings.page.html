@@ -48,7 +48,7 @@
           (click)="selectImageStyle('drawing')">
           <div class="card-icon">🎨</div>
           <h3>{{ getText('drawing') }}</h3>
-          <p>{{ language === 'es' ? 'Ilustraciones artísticas' : 'Artistic illustrations' }}</p>
+          <p>{{ language === 'es' ? 'Ilustraciones de cuento' : 'Storybook illustrations' }}</p>
           <ion-icon 
             *ngIf="currentImageStyle === 'drawing'" 
             name="checkmark-circle" 
@@ -108,69 +108,6 @@
       </div>
     </div>
 
-    <!-- Descarga de Imágenes -->
-    <div class="section">
-      <h2 class="section-title">{{ getText('downloadImages') }}</h2>
-      <p class="section-description">{{ getText('downloadDescription') }}</p>
-      
-      <div class="download-container">
-        <ion-card class="download-card">
-          <ion-card-content>
-            <div class="download-icon">📥</div>
-            <h3>{{ language === 'es' ? 'Imágenes Reales' : 'Real Images' }}</h3>
-            <p>{{ language === 'es' ? '78 imágenes de alta calidad' : '78 high quality images' }}</p>
-            
-            <!-- Estado de descarga -->
-            <div class="download-status">
-              <ion-badge [color]="downloadedCount === totalCount ? 'success' : 'warning'">
-                {{ downloadedCount }} / {{ totalCount }} {{ language === 'es' ? 'descargadas' : 'downloaded' }}
-              </ion-badge>
-            </div>
-            
-            <ion-progress-bar 
-              *ngIf="isDownloading" 
-              [value]="downloadProgress / 100"
-              color="primary">
-            </ion-progress-bar>
-            
-            <p *ngIf="isDownloading" class="progress-text">
-              {{ downloadProgress.toFixed(0) }}%
-            </p>
-            
-            <div class="download-actions">
-              <ion-button 
-                expand="block" 
-                color="primary" 
-                (click)="downloadImages()"
-                [disabled]="isDownloading">
-                <ion-icon slot="start" name="cloud-download"></ion-icon>
-                {{ getText('downloadButton') }}
-              </ion-button>
-              
-              <ion-button 
-                expand="block" 
-                color="secondary" 
-                fill="outline"
-                (click)="viewDiagnostic()">
-                <ion-icon slot="start" name="eye"></ion-icon>
-                {{ language === 'es' ? 'Ver imágenes' : 'View images' }}
-              </ion-button>
-              
-              <ion-button 
-                expand="block" 
-                color="danger" 
-                fill="outline"
-                (click)="clearCache()"
-                [disabled]="isDownloading">
-                <ion-icon slot="start" name="trash"></ion-icon>
-                {{ getText('clearCache') }}
-              </ion-button>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </div>
-    </div>
-
     <!-- Modo Kiosko -->
     <div class="section">
       <h2 class="section-title">{{ getText('kioskMode') }}</h2>
@@ -193,39 +130,16 @@
       </div>
     </div>
 
-    <!-- Sistema de Voz -->
+    <!-- Voz -->
     <div class="section">
-      <h2 class="section-title">🔊 {{ language === 'es' ? 'Sistema de Voz' : 'Voice System' }}</h2>
+      <h2 class="section-title">🔊 {{ language === 'es' ? 'Voz' : 'Voice' }}</h2>
       <p class="section-description">
-        {{ language === 'es' ? 'Herramientas para diagnóstico y prueba del sistema de pronunciación' : 'Tools for diagnosis and testing of the pronunciation system' }}
+        {{ language === 'es' ? 'Escucha cómo suena la voz en el idioma elegido.' : 'Hear how the voice sounds in the selected language.' }}
       </p>
-      
       <div class="voice-system-container">
-        <ion-button 
-          expand="block" 
-          fill="outline" 
-          color="primary"
-          (click)="showVoiceDetails()">
-          <ion-icon slot="start" name="information-circle"></ion-icon>
-          {{ language === 'es' ? 'Información del Sistema' : 'System Information' }}
-        </ion-button>
-        
-        <ion-button 
-          expand="block" 
-          fill="outline" 
-          color="secondary"
-          (click)="runVoiceDiagnostics()">
-          <ion-icon slot="start" name="search"></ion-icon>
-          {{ language === 'es' ? 'Ejecutar Diagnóstico' : 'Run Diagnostics' }}
-        </ion-button>
-        
-        <ion-button 
-          expand="block" 
-          fill="outline" 
-          color="tertiary"
-          (click)="testProblematicLetters()">
+        <ion-button expand="block" fill="outline" color="primary" (click)="testVoice()">
           <ion-icon slot="start" name="volume-high"></ion-icon>
-          {{ language === 'es' ? 'Probar Letras V, B, G, H, Y' : 'Test Letters V, B, G, H, Y' }}
+          {{ language === 'es' ? 'Probar voz' : 'Test voice' }}
         </ion-button>
       </div>
     </div>

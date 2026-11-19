@@ -1,7 +1,7 @@
 <ion-header [translucent]="true" class="custom-header">
   <ion-toolbar color="primary">
     <ion-title class="header-title">
-      🎓 {{ getText('title') }}
+      🧠 {{ getText('title') }}
     </ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" (click)="toggleLanguage()">
@@ -15,7 +15,7 @@
 <ion-content [fullscreen]="true" class="main-content">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">🎓 Mi App Educativa</ion-title>
+      <ion-title size="large">🧠 {{ getText('title') }}</ion-title>
     </ion-toolbar>
   </ion-header>
 
@@ -100,7 +100,7 @@
       </ion-card>
 
       <!-- Donation Section -->
-      <ion-card class="menu-card donate-card" (click)="openDonation()" button>
+      <ion-card *ngIf="!storeBuild" class="menu-card donate-card" (click)="openDonation()" button>
         <ion-card-content>
           <div class="card-icon">�</div>
           <h2>{{ getText('donate') }}</h2>
@@ -206,7 +206,7 @@
   </div> <!-- Cierre del container -->
 
   <!-- Monetag Native Ad (Discreto) -->
-  <div class="ad-container">
+  <div class="ad-container" *ngIf="!storeBuild">
     <p class="ad-label">Anuncio · Advertisement</p>
     <div id="monetag-native-ad"></div>
   </div>

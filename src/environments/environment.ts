@@ -3,7 +3,11 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  /** true en la compilación para Google Play (sin anuncios, donaciones ni fotos de internet) */
+  storeBuild: false,
+  /** Enlace de donaciones; vacío en Google Play (política de familias) */
+  donationUrl: 'https://www.paypal.com/paypalme/edav17'
 };
 
 /*

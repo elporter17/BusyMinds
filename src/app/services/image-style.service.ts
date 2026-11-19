@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { ImageCacheService } from './image-cache.service';
 
 export type ImageStyle = 'emoji' | 'real' | 'drawing';
 export type Level = 1 | 2 | 3;
@@ -23,7 +22,7 @@ export interface LetterData {
   providedIn: 'root'
 })
 export class ImageStyleService {
-  private imageStyleSubject = new BehaviorSubject<ImageStyle>('emoji');
+  private imageStyleSubject = new BehaviorSubject<ImageStyle>('drawing');
   public imageStyle$: Observable<ImageStyle> = this.imageStyleSubject.asObservable();
 
   private levelSubject = new BehaviorSubject<Level>(1);
@@ -335,7 +334,7 @@ export class ImageStyleService {
       letter: 'X',
       level1: { word: 'Xylophone', emoji: '🎹', real: '🎹', drawing: '🎹' },
       level2: { word: 'X-ray', emoji: '🩻', real: '🩻', drawing: '🩻' },
-      level3: { word: 'Xbox', emoji: '🎮', real: '🎮', drawing: '🎮' }
+      level3: { word: 'Xmas Tree', emoji: '🎄', real: '🎄', drawing: '🎄' }
     },
     {
       letter: 'Y',
@@ -351,11 +350,11 @@ export class ImageStyleService {
     }
   ];
 
-  constructor(private imageCacheService: ImageCacheService) {
+  constructor() {
      
     // Cargar preferencias guardadas
     const savedStyle = localStorage.getItem('imageStyle') as ImageStyle;
-    if (savedStyle) {
+    if (savedStyle === 'emoji' || savedStyle === 'real' || savedStyle === 'drawing') {
       this.imageStyleSubject.next(savedStyle);
     }
 
@@ -365,23 +364,10 @@ export class ImageStyleService {
       this.levelSubject.next(level);
     }
 
-    // Inicializar el idioma en el servicio de caché de imágenes
     const savedLanguage = localStorage.getItem('language');
     if (savedLanguage === 'en' || savedLanguage === 'es') {
       this.currentLanguage = savedLanguage;
-      this.imageCacheService.setLanguage(savedLanguage);
-    } else {
-      // Idioma por defecto
-      this.imageCacheService.setLanguage(this.currentLanguage);
     }
-
-    // Pre-cargar URLs de Pixabay para el idioma actual
-    this.preloadPixabayImages();
-  }
-
-  private async preloadPixabayImages() {
-    const database = this.getLetterDatabase();
-    await this.imageCacheService.preloadPixabayUrls(database);
   }
 
   setImageStyle(style: ImageStyle): void {
@@ -412,13 +398,7 @@ export class ImageStyleService {
     
     this.currentLanguage = language;
     localStorage.setItem('language', language);
-    
-    // Sincronizar el idioma con el servicio de caché de imágenes
-    this.imageCacheService.setLanguage(language);
-    
-    // Pre-cargar URLs de Pixabay para el nuevo idioma
-    console.log(`🔄 Precargando URLs de Pixabay para idioma: ${language}`);
-    this.preloadPixabayImages();
+
   }
 
   getCurrentLanguage(): 'es' | 'en' {
@@ -455,6 +435,13 @@ export class ImageStyleService {
     }
   }
 
+  /** Ruta de la imagen empaquetada (scripts/generate-images.mjs). */
+  static imagePath(style: 'real' | 'drawing', lang: 'es' | 'en', word: string): string {
+    const slug = word.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/ñ/g, 'n').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `assets/images/${style}/${lang}/${slug}.webp`;
+  }
+
   getImageForWord(word: string): string {
     const style = this.getCurrentImageStyle();
     const level = this.getCurrentLevel();
@@ -465,7 +452,7 @@ export class ImageStyleService {
       const wordData = letterData[levelKey];
       
       if (wordData.word === word) {
-        return wordData[style];
+        return style === 'emoji' ? wordData.emoji : ImageStyleService.imagePath(style, this.currentLanguage, word);
       }
     }
 
@@ -473,37 +460,6 @@ export class ImageStyleService {
   }
 
   async getImageForWordAsync(word: string): Promise<string> {
-    const style = this.getCurrentImageStyle();
-    
-    // Si es emoji o drawing, devolver el emoji directamente
-    if (style === 'emoji' || style === 'drawing') {
-      return this.getImageForWord(word);
-    }
-
-    // Si es 'real', buscar la letra y nivel correspondiente
-    try {
-      const level = this.getCurrentLevel();
-      const letters = this.getAllLetters();
-
-      for (const letterData of letters) {
-        const levelKey = `level${level}` as 'level1' | 'level2' | 'level3';
-        const wordData = letterData[levelKey];
-        
-        if (wordData.word === word) {
-          // Intentar obtener la imagen en caché
-          const cachedImage = await this.imageCacheService.getLocalImagePath(letterData.letter, level);
-          if (cachedImage) {
-             return cachedImage;
-          }
-          break;
-        }
-      }
-    } catch (error) {
-      console.error(`❌ Error obteniendo imagen cacheada para ${word}:`, error);
-    }
-
-    // Si no hay imagen en caché, devolver el emoji
-    console.log(`⚠️ No se encontró imagen en caché para: ${word}, usando emoji`);
     return this.getImageForWord(word);
   }
 }
