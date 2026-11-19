@@ -29,6 +29,14 @@ node --env-file=../minidramas/.env scripts/generate-voice.mjs
 node --env-file=../minidramas/.env scripts/generate-images.mjs
 ```
 
+La API entrega los MP3 a 128 kbps. En la app van a 48 kbps mono, que suena igual y pesa un tercio. Comprime los audios nuevos con el ffmpeg de minidramas (en Git Bash):
+
+```bash
+for f in src/assets/voice/*/*.mp3; do ../minidramas/node_modules/ffmpeg-static/ffmpeg.exe -v error -y -i "$f" -ac 1 -b:a 48k "$f.tmp.mp3" && mv "$f.tmp.mp3" "$f"; done
+```
+
+Mantén el AAB por debajo de unos 10 MB: la compilación de Android solo copia los íconos de Ionicons que se usan (`angular.json` › `configurations.android.assets`). Si usas un ícono nuevo, agrégalo a esa lista.
+
 ## Compilar el AAB de publicación
 
 1. Crea la llave de subida (una sola vez). Guárdala junto con su contraseña fuera del repo y con respaldo: si se pierde, hay que pedirle a Google que la reemplace.
