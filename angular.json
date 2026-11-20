@@ -108,7 +108,7 @@
                   "output": "assets"
                 },
                 {
-                  "glob": "{checkmark-circle,hand-left,information-circle,language,lock-closed,megaphone,school-outline,shield-checkmark,volume-high,arrow-back-sharp,chevron-back,chevron-up,chevron-down,close,menu}.svg",
+                  "glob": "{checkmark-circle,hand-left,information-circle,language,lock-closed,megaphone,musical-notes,school-outline,shield-checkmark,volume-high,arrow-back-sharp,chevron-back,chevron-up,chevron-down,close,menu}.svg",
                   "input": "node_modules/ionicons/dist/ionicons/svg",
                   "output": "./svg"
                 }

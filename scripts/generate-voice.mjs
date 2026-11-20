@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'src', 'assets', 'voice');
@@ -26,6 +27,8 @@ const MODEL = opt('model', 'gpt-4o-mini-tts');
 const VOICE = opt('voice', 'coral');
 const ONLY = opt('only', null);
 const CONCURRENCY = 4;
+// ffmpeg para dejar los MP3 a 48 kbps mono (la API los entrega a 128 kbps)
+const FFMPEG = opt('ffmpeg', path.join(root, '..', 'minidramas', 'node_modules', 'ffmpeg-static', 'ffmpeg.exe'));
 
 // Debe coincidir con voiceKey() en src/app/services/voice.service.ts
 export const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -94,16 +97,24 @@ async function speak(job, apiKey) {
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: MODEL, voice: VOICE, input: job.text, response_format: 'mp3',
-      instructions: `${STYLE[job.lang]} ${KIND_HINT[job.kind][job.lang]}`
+      instructions: `${STYLE[job.lang]} ${job.hint || KIND_HINT[job.kind][job.lang]}`
     })
   });
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   return Buffer.from(await res.arrayBuffer());
 }
 
+function compress(file) {
+  if (!fs.existsSync(FFMPEG)) return;
+  const tmp = `${file}.tmp.mp3`;
+  const r = spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', file, '-ac', '1', '-b:a', '48k', tmp]);
+  if (r.status === 0) fs.renameSync(tmp, file);
+}
+
 async function main() {
   const jobs = buildJobs();
-  const pending = jobs.filter(j => flag('force') || !fs.existsSync(path.join(outDir, j.lang, `${j.key}.mp3`)));
+  const KEYS = opt('keys', null)?.split(',');
+  const pending = jobs.filter(j => (!KEYS || KEYS.includes(`${j.lang}/${j.key}`)) && (flag('force') || !fs.existsSync(path.join(outDir, j.lang, `${j.key}.mp3`))));
   // ≈1.2 s por clip; gpt-4o-mini-tts ≈ $0.015 por minuto
   const estimate = (pending.length * 1.2 / 60 * 0.015).toFixed(3);
   console.log(`Clips: ${jobs.length} en total, ${pending.length} por generar. Voz ${VOICE}, modelo ${MODEL}. Costo estimado ≈ $${estimate}`);
@@ -118,7 +129,7 @@ async function main() {
       const file = path.join(outDir, job.lang, `${job.key}.mp3`);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       for (let attempt = 1; attempt <= 3; attempt++) {
-        try { fs.writeFileSync(file, await speak(job, apiKey)); done++; break; }
+        try { fs.writeFileSync(file, await speak(job, apiKey)); compress(file); done++; break; }
         catch (e) {
           if (attempt === 3) { failed++; console.error(`✗ ${job.lang}/${job.key}: ${e.message}`); }
           else await new Promise(r => setTimeout(r, 1500 * attempt));

@@ -161,6 +161,12 @@ export class AbcPage implements OnInit, OnDestroy {
     this.voice.speakLetter(this.selectedLetter.letter, this.language);
   }
 
+  speakSoundOnly() {
+    if (!this.selectedLetter) return;
+    this.triggerHaptics();
+    this.voice.speakPhonics(this.selectedLetter.letter, this.language);
+  }
+
   speakWordOnly() {
     if (!this.selectedLetter) return;
     this.triggerHaptics();

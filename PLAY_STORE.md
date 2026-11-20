@@ -29,6 +29,12 @@ node --env-file=../minidramas/.env scripts/generate-voice.mjs
 node --env-file=../minidramas/.env scripts/generate-images.mjs
 ```
 
+El botón **Sonido** del ABC usa el sonido puro de cada letra (/m/, /s/, /b/, /ă/), sin sílabas ni el nombre de la letra. Lo genera `scripts/generate-phonics.mjs`: pide a la voz una palabra de ejemplo con el primer sonido alargado y recorta ese sonido con ffmpeg, cortando por energía y por cruces por cero. Si un recorte queda vacío, reintenta. Para regenerar una letra:
+
+```bash
+node --env-file=../minidramas/.env scripts/generate-phonics.mjs --keys en/m,es/r
+```
+
 La API entrega los MP3 a 128 kbps. En la app van a 48 kbps mono, que suena igual y pesa un tercio. Comprime los audios nuevos con el ffmpeg de minidramas (en Git Bash):
 
 ```bash

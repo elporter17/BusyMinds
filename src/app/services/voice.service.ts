@@ -27,6 +27,12 @@ export class VoiceService {
     return this.playSequence(lang, [{ key: `letter-${key}`, text: letter }]);
   }
 
+  /** Sonido de la letra: sílabas en español («Mmm… ma, me, mi…»), phonics en inglés («/m/… /m/… moon»). */
+  speakPhonics(letter: string, lang: VoiceLanguage): Promise<void> {
+    const key = letter.toUpperCase() === 'Ñ' ? 'enie' : VoiceService.slug(letter);
+    return this.playSequence(lang, [{ key: `phonics-${key}`, text: letter }]);
+  }
+
   speakWord(word: string, lang: VoiceLanguage): Promise<void> {
     return this.playSequence(lang, [{ key: `word-${VoiceService.slug(word)}`, text: word }]);
   }

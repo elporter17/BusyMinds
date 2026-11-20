@@ -85,6 +85,14 @@
         </ion-button>
         <ion-button 
           fill="solid" 
+          color="tertiary" 
+          (click)="speakSoundOnly()"
+          class="audio-btn">
+          <ion-icon slot="start" name="musical-notes"></ion-icon>
+          {{ language === 'es' ? 'Sonido' : 'Sound' }}
+        </ion-button>
+        <ion-button 
+          fill="solid" 
           color="secondary" 
           (click)="speakWordOnly()"
           class="audio-btn">
